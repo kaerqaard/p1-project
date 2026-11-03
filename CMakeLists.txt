@@ -3,4 +3,4 @@ project(p1_project C)
 
 set(CMAKE_C_STANDARD 11)
 
-add_executable(p1_project main.c)
+add_executable(p1_project src/main.c)
