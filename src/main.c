@@ -1,6 +1,3 @@
-//
-// Created by valde on 29-10-2026.
-//
 #include <stdio.h>
 
 int main(void) {
@@ -13,7 +10,7 @@ int main(void) {
     double temp_s, temp_i, temp_r, check;
     S = N - I;
 
-    while (R < 900) {
+    while (I >= 0.0000001) {
         temp_s = -beta * (S * I) / N; //Calculate new S
 
         temp_i = beta * (S * I) / N - gamma * I; //Calculate new I
