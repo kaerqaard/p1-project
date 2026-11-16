@@ -1,3 +1,4 @@
+#include "SIR.h"
 #include <stdio.h>
 
 int SIR(void) {

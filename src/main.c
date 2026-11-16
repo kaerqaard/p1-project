@@ -1,10 +1,10 @@
 #include <stdio.h>
+#include "SIR.h"
+#include "network.h"
+#include "simulation.h"
+#include "utils.h"
 
 int main(void) {
-    int a;
-    a = 10;
-
-    printf("Variablen a = %d", a);
-
+    SIR();
     return 0;
 }
