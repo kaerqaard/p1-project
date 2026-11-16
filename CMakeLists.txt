@@ -6,10 +6,12 @@ set(CMAKE_C_STANDARD 11)
 
 add_executable(p1_project
         src/main.c
-        src/SIR.c
+        test/sir_test.c
         src/network.c
         src/simulation.c
         src/utils.c
+        src/SIR.c
+        include/SIR.h
 )
 
 target_include_directories(p1_project PRIVATE include)

@@ -1,3 +1,7 @@
-//
-// Created by EliasRazer on 16-11-2026.
-//
+#include "simulation.h"
+#include "stdlib.h"
+
+void simulate() {
+    // Gennemgår alle smittede noder, undersøger deres forbindelser og beregner, hvem der bliver smittet eller rask.
+    // Opdaterer alle statusser efter dagens beregninger.
+}

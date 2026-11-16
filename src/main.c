@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "SIR.h"
+#include "sir_test.h"
 #include "network.h"
 #include "simulation.h"
 #include "utils.h"

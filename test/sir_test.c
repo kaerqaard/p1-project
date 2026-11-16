@@ -1,5 +1,5 @@
-#include "SIR.h"
-#include <stdio.h>
+#include "sir_test.h"
+#include "stdio.h"
 
 int SIR(void) {
     int N, day;
@@ -11,7 +11,7 @@ int SIR(void) {
     double temp_s, temp_i, temp_r, check;
     S = N - I;
 
-    while (I >= 0.0000001) {
+    while (I >= 0.9) {
         temp_s = -beta * (S * I) / N; //Calculate new S
 
         temp_i = beta * (S * I) / N - gamma * I; //Calculate new I
