@@ -12,6 +12,7 @@ add_executable(p1_project
         src/utils.c
         src/SIR.c
         include/SIR.h
+        include/simulation.h
 )
 
 target_include_directories(p1_project PRIVATE include)
