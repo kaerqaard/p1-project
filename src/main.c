@@ -5,6 +5,6 @@
 #include "utils.h"
 
 int main(void) {
-
+    create_network();
     return 0;
 }
