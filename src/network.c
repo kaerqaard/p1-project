@@ -1,31 +1,15 @@
 #include "network.h"
+
+#include <stdio.h>
+
 #include "stdlib.h"
+#include <time.h>
 
-typedef enum {
-    S = 0,
-    I = 1,
-    R = 2
-} SIR_e;
+void add_connections(node_s* nodes, int connections[amount_of_nodes][amount_of_nodes]);
+void update_infected_connections(node_s* nodes, int connections[amount_of_nodes][amount_of_nodes]);
 
-typedef enum {
-    not_connected = 0,
-    connected = 1
-} connected_e;
-
-typedef struct {
-    int id;
-    SIR_e status;
-    int infected_connections;
-} node_s;
-
-void add_connections(node_s nodes, int amount_of_nodes, int connections[amount_of_nodes][amount_of_nodes]);
-
-void create_network() {
-    int amount_of_nodes = 5;
+void create_network(node_s nodes[amount_of_nodes], int connections[amount_of_nodes][amount_of_nodes]) {
     int infected_nodes = 1;
-    int connections[amount_of_nodes][amount_of_nodes];
-
-    node_s nodes[amount_of_nodes];
 
     // Loop that gives each element in the struct, values.
     for (int i = 0; i < amount_of_nodes; i++) {
@@ -36,20 +20,20 @@ void create_network() {
 
     // Special case for infected nodes, as it needs to be generated randomly.
     for (int i = 0; i < infected_nodes; i++) {
-        nodes[(rand() % (amount_of_nodes - 0 + 1)) + 0].status = I;
+        nodes[(rand() % (amount_of_nodes))].status = I;
     }
 
-    // Makes an 2d connection array, where every node is not connected.
+    // Makes a 2d connection array, where every node is not connected.
     for (int i = 0; i < amount_of_nodes; i++) {
         for (int j = 0; j < amount_of_nodes; j++) {
-            connections [i][j] = not_connected;
+            connections[i][j] = not_connected;
         }
     }
 
-    add_connections(*nodes, amount_of_nodes, connections);
+    add_connections(nodes, connections);
 }
 
-void add_connections(node_s nodes, int amount_of_nodes, int connections[amount_of_nodes][amount_of_nodes]) {
+void add_connections(node_s* nodes, int connections[amount_of_nodes][amount_of_nodes]) {
     int temp;
 
     // Creates a 2d array, that makes a random connection to other nodes.
@@ -61,11 +45,24 @@ void add_connections(node_s nodes, int amount_of_nodes, int connections[amount_o
         }
     }
 
+    update_infected_connections(nodes, connections);
+}
+
+void update_infected_connections(node_s* nodes, int connections[amount_of_nodes][amount_of_nodes]) {
     // Checks if there is a connection and if there is, is it an infection connection, and assigns that to the specific node.
     for (int i = 0; i < amount_of_nodes; i++) {
         for (int j = i + 1; j < amount_of_nodes; j++) {
-            
+            if (connections[i][j] == connected) {
+                if (nodes[i].status == I && nodes[j].status == I) {
+                    break;
+                }
+                else if (nodes[i].status == I) {
+                    nodes[j].infected_connections++;
+                }
+                else if (nodes[j].status == I) {
+                    nodes[i].infected_connections++;
+                }
+            }
         }
     }
-
 }

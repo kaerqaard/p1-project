@@ -1,8 +1,14 @@
-
 #ifndef P1_PROJECT_SIMULATION_H
 #define P1_PROJECT_SIMULATION_H
+#include "network.h"
 
+typedef struct {
+    int susceptible_nodes;
+    int infected_nodes;
+    int recovered_nodes;
+} iteration_status_s;
 
-void simulate();
+void calculate_rates (node_s nodes[amount_of_nodes]);
+void count_SIR(node_s nodes[amount_of_nodes]);
 #endif //P1_PROJECT_SIMULATION_H
 

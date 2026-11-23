@@ -5,7 +5,28 @@
 #ifndef P1_PROJECT_NETWORK_H
 #define P1_PROJECT_NETWORK_H
 
-void create_network();
+#define amount_of_nodes 10
+#define period 5
+
+typedef enum {
+    S = 0,
+    I = 1,
+    R = 2
+} SIR_e;
+
+typedef enum {
+    not_connected = 0,
+    connected = 1
+} connected_e;
+
+typedef struct {
+    int id;
+    SIR_e status;
+    int infected_connections;
+} node_s;
+
+void create_network(node_s nodes[amount_of_nodes], int connections[amount_of_nodes][amount_of_nodes]);
 void add_connections();
+void update_infected_connections(node_s* nodes, int connections[amount_of_nodes][amount_of_nodes]);
 
 #endif //P1_PROJECT_NETWORK_H
