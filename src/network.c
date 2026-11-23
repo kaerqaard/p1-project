@@ -5,9 +5,6 @@
 #include "stdlib.h"
 #include <time.h>
 
-void add_connections(node_s* nodes, int connections[amount_of_nodes][amount_of_nodes]);
-void update_infected_connections(node_s* nodes, int connections[amount_of_nodes][amount_of_nodes]);
-
 void create_network(node_s nodes[amount_of_nodes], int connections[amount_of_nodes][amount_of_nodes]) {
     int infected_nodes = 1;
 

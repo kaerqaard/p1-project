@@ -11,8 +11,6 @@ struct N {
 };
 */
 
-void count_SIR(node_s nodes[amount_of_nodes]);
-
 void calculate_rates (node_s N[amount_of_nodes]) {
     double beta = 0.3;
     double gamma = 0.1;

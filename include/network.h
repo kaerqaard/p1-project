@@ -26,7 +26,7 @@ typedef struct {
 } node_s;
 
 void create_network(node_s nodes[amount_of_nodes], int connections[amount_of_nodes][amount_of_nodes]);
-void add_connections();
+void add_connections(node_s* nodes, int connections[amount_of_nodes][amount_of_nodes]);
 void update_infected_connections(node_s* nodes, int connections[amount_of_nodes][amount_of_nodes]);
 
 #endif //P1_PROJECT_NETWORK_H
