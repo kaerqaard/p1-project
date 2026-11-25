@@ -5,6 +5,9 @@
 #include "network.h"
 #include "simulation.h"
 #include "utils.h"
+#include "sir_graph.h"
+
+void raylib_graph_sir (void);
 
 int main(void) {
     srand(time(NULL));
@@ -21,6 +24,6 @@ int main(void) {
         printf("Periode %d:\n", i);
         calculate_rates(nodes);
     }
-
+    raylib_graph_sir();
     return 0;
 }

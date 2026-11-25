@@ -13,6 +13,11 @@ add_executable(p1_project
         src/SIR.c
         include/SIR.h
         include/simulation.h
+        src/sir_graph.c
+        include/sir_graph.h
 )
 
 target_include_directories(p1_project PRIVATE include)
+
+find_package(raylib REQUIRED)
+target_link_libraries(p1_project PRIVATE raylib)
