@@ -1,8 +1,9 @@
 #include "simulation.h"
-#include "stdlib.h"
-#include "network.h"
-#include <time.h>
 #include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+#include "interface.h"
+#include "network.h"
 /*
 struct N {
     int id;
@@ -11,7 +12,7 @@ struct N {
 };
 */
 
-void calculate_rates (node_s N[amount_of_nodes]) {
+void calculate_rates(node_s N[amount_of_nodes]) {
     double beta = 0.3;
     double gamma = 0.1;
 
@@ -36,13 +37,9 @@ void calculate_rates (node_s N[amount_of_nodes]) {
             }
         //}
     }
-
-    count_SIR(N);
 }
 
-void count_SIR(node_s nodes[amount_of_nodes]) {
-    iteration_status_s iteration_periods[period];
-
+void count_SIR(node_s nodes[amount_of_nodes], iteration_status_s* iteration_periods) {
     iteration_periods->susceptible_nodes = 0;
     iteration_periods->infected_nodes = 0;
     iteration_periods->recovered_nodes = 0;
@@ -58,9 +55,4 @@ void count_SIR(node_s nodes[amount_of_nodes]) {
                 iteration_periods->recovered_nodes++;
             }
     }
-
-    printf("Susceptible nodes er: %d\n", iteration_periods->susceptible_nodes);
-    printf("Infected nodes er: %d\n", iteration_periods->infected_nodes);
-    printf("Recovered nodes er: %d\n", iteration_periods->recovered_nodes);
-    printf("\n");
 }
