@@ -8,13 +8,16 @@ add_executable(p1_project
         src/main.c
         test/sir_test.c
         src/network.c
+        include/network.h
+        src/parameters.c
+        include/parameters.h
         src/simulation.c
         src/utils.c
-        src/SIR.c
-        include/SIR.h
         include/simulation.h
         src/sir_graph.c
         include/sir_graph.h
+        src/interface.c
+        include/interface.h
 )
 
 target_include_directories(p1_project PRIVATE include)

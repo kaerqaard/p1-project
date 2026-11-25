@@ -6,7 +6,7 @@
 #define P1_PROJECT_NETWORK_H
 
 #define amount_of_nodes 5
-#define period 10
+#define period 10000
 
 typedef enum {
     S = 0,
@@ -28,6 +28,5 @@ typedef struct {
 void create_network(node_s nodes[amount_of_nodes], int connections[amount_of_nodes][amount_of_nodes]);
 void add_connections(node_s nodes[amount_of_nodes], int connections[amount_of_nodes][amount_of_nodes]);
 void update_infected_connections(node_s nodes[amount_of_nodes], int connections[amount_of_nodes][amount_of_nodes]);
-void node_status_array(int node_status[amount_of_nodes], node_s nodes[amount_of_nodes]);
 
 #endif //P1_PROJECT_NETWORK_H

@@ -9,8 +9,6 @@
 #include "utils.h"
 #include "sir_graph.h"
 
-void raylib_graph_sir (void);
-
 int main(void) {
     // Seed for the random generated numbers.
     srand(time(NULL));
@@ -32,7 +30,7 @@ int main(void) {
     count_SIR(nodes, &iteration_periods[0]);
     print_period(&iteration_periods[0]);
     connections_matrix_print(connections);
-    node_status_array(node_status, nodes);
+    node_status_array_print(node_status, nodes);
 
     for (int i = 1; i <= period; i++) {
         // Check whether the previous period had any infected nodes.
@@ -45,7 +43,8 @@ int main(void) {
         printf("Periode %d:\n", i);
         count_SIR(nodes, &iteration_periods[i]);
         print_period(&iteration_periods[i]);
+        node_status_array_print(node_status, nodes);
     }
-    raylib_graph_sir();
+    // raylib_graph_sir(iteration_periods);
     return 0;
 }

@@ -2,6 +2,7 @@
 #include "simulation.h"
 #include "network.h"
 #include <stdio.h>
+#include <stdlib.h>
 
 void print_period(iteration_status_s* iteration_periods) {
     printf("Susceptible nodes er: %d\n", iteration_periods->susceptible_nodes);
@@ -22,5 +23,28 @@ void connections_matrix_print(int connections[amount_of_nodes][amount_of_nodes])
         printf("]");
         printf("\n");
     }
+    printf("\n");
+}
+
+void node_status_array_print(int node_status[amount_of_nodes], node_s nodes[amount_of_nodes]) {
+    for (int i = 0; i < amount_of_nodes; i++) {
+        node_status[i] = nodes[i].status;
+        printf("Node: %d", i + 1);
+        switch (nodes[i].status) {
+            case S:
+                printf(" har status susceptible\n");
+                break;
+            case I:
+                printf(" har status infected\n");
+                break;
+            case R:
+                printf(" har status recovered\n");
+                break;
+            default:
+                printf("Fejl i node_status_array_print function");
+                exit(EXIT_FAILURE);
+        }
+    }
+
     printf("\n");
 }
