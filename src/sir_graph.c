@@ -16,6 +16,7 @@ void raylib_graph_sir (void)
         BeginDrawing();
 
         ClearBackground(RAYWHITE);
+        // Tegner X og Y
         DrawLine(50, 600, 1000, 600, BLACK);
         DrawLine(50, 50, 50, 600, BLACK);
 
