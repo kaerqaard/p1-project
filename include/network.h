@@ -5,8 +5,8 @@
 #ifndef P1_PROJECT_NETWORK_H
 #define P1_PROJECT_NETWORK_H
 
-#define amount_of_nodes 40
-#define period 10000
+#define amount_of_nodes 700
+#define period 365
 
 typedef enum {
     S = 0,

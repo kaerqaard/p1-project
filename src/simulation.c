@@ -36,13 +36,13 @@ void calculate_rates(node_s N[amount_of_nodes]) {
 
             if (N[i].status == I && N[i].age_group == elder) {
                 int chance = rand() % 100;
-                if (chance < 10) {
+                if (chance < 2) {
                     N[i].status = D;
                 }
             }
 
             else if (N[i].status == I && N[i].age_group == young) {
-                int chance = rand() % 100;
+                int chance = rand() % 1000;
                 if (chance < 2) {
                     N[i].status = D;
                 }
@@ -69,11 +69,11 @@ void count_SIR(node_s nodes[amount_of_nodes], iteration_status_s* iteration_peri
             else if (nodes[i].status == I) {
                 iteration_periods->infected_nodes++;
             }
-            else if (nodes[i].status == D) {
-                iteration_periods->dead_nodes++;
-            }
             else if (nodes[i].status == R) {
                 iteration_periods->recovered_nodes++;
+            }
+            else if (nodes[i].status == D) {
+                iteration_periods->dead_nodes++;
             }
     }
 }

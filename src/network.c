@@ -40,7 +40,7 @@ void add_connections(node_s nodes[amount_of_nodes], int connections[amount_of_no
 
     // Makes the elderly population.
     for (int i = 0; i < amount_of_nodes; i++) {
-        temp = (rand() % 100) < 90;
+        temp = (rand() % 100) < 79;
 
         if (temp == 1) {
             nodes[i].age_group = young;
@@ -53,7 +53,7 @@ void add_connections(node_s nodes[amount_of_nodes], int connections[amount_of_no
 
         for (int j = i + 1; j < amount_of_nodes; j++) {
             if (nodes[i].age_group == elder) {
-                temp = (rand() % 100) < 20;
+                temp = (rand() % 100) < 10;
                 connections[i][j] = temp;
                 connections[j][i] = temp;
                 if (temp == 1) {
@@ -61,7 +61,7 @@ void add_connections(node_s nodes[amount_of_nodes], int connections[amount_of_no
                 }
             }
             else if (nodes[i].age_group == young) {
-                temp = (rand() % 100) < 50;
+                temp = (rand() % 100) < 30;
                 connections[i][j] = temp;
                 connections[j][i] = temp;
                 if (temp == 1) {
