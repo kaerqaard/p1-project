@@ -6,6 +6,7 @@ typedef struct {
     int susceptible_nodes;
     int infected_nodes;
     int recovered_nodes;
+    int dead_nodes;
 } iteration_status_s;
 
 void calculate_rates (node_s nodes[amount_of_nodes]);

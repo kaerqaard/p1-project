@@ -8,6 +8,7 @@ void print_period(iteration_status_s* iteration_periods) {
     printf("Susceptible nodes er: %d\n", iteration_periods->susceptible_nodes);
     printf("Infected nodes er: %d\n", iteration_periods->infected_nodes);
     printf("Recovered nodes er: %d\n", iteration_periods->recovered_nodes);
+    printf("Doede nodes er: %d\n", iteration_periods->dead_nodes);
     printf("\n");
 }
 
@@ -40,13 +41,16 @@ void node_status_array_print(int node_status[amount_of_nodes], node_s nodes[amou
             case R:
                 printf(" har status recovered - ");
                 break;
+            case D:
+                printf(" har status doed - ");
+                break;
             default:
                 printf("Fejl i node_status_array_print function");
                 exit(EXIT_FAILURE);
         }
         switch (nodes[i].age_group) {
             case elder:
-                printf("noden er ældre\n");
+                printf("noden er gammel\n");
                 break;
             case young:
                 printf("noden er ung\n");

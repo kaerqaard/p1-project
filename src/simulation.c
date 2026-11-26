@@ -28,21 +28,39 @@ void calculate_rates(node_s N[amount_of_nodes]) {
                     if (chance < beta) {
                         N[i].status = I;
                     }
+
                 }
-            } else if (N[i].status == I) { //generates random number and changes I to R if necessary
+            }
+
+        else if (N[i].status == I) { //generates random number and changes I to R if necessary
+
+            if (N[i].status == I && N[i].age_group == elder) {
                 int chance = rand() % 100;
-                if (chance < gamma) {
+                if (chance < 10) {
+                    N[i].status = D;
+                }
+            }
+
+            else if (N[i].status == I && N[i].age_group == young) {
+                int chance = rand() % 100;
+                if (chance < 2) {
+                    N[i].status = D;
+                }
+            }
+
+            int chance = rand() % 100;
+                if (chance < gamma && N[i].status == I) {
                     N[i].status = R;
                 }
             }
-        //}
-    }
+        }
 }
 
 void count_SIR(node_s nodes[amount_of_nodes], iteration_status_s* iteration_periods) {
     iteration_periods->susceptible_nodes = 0;
     iteration_periods->infected_nodes = 0;
     iteration_periods->recovered_nodes = 0;
+    iteration_periods->dead_nodes = 0;
 
     for (int i = 0; i < amount_of_nodes; i++) {
             if (nodes[i].status == S) {
@@ -50,6 +68,9 @@ void count_SIR(node_s nodes[amount_of_nodes], iteration_status_s* iteration_peri
             }
             else if (nodes[i].status == I) {
                 iteration_periods->infected_nodes++;
+            }
+            else if (nodes[i].status == D) {
+                iteration_periods->dead_nodes++;
             }
             else if (nodes[i].status == R) {
                 iteration_periods->recovered_nodes++;
