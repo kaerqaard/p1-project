@@ -22,5 +22,15 @@ add_executable(p1_project
 
 target_include_directories(p1_project PRIVATE include)
 
-find_package(raylib REQUIRED)
+include(FetchContent)
+
+FetchContent_Declare(
+        raylib
+        URL https://github.com/raysan5/raylib/archive/refs/tags/5.5.tar.gz
+)
+
+set(BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+
+FetchContent_MakeAvailable(raylib)
+
 target_link_libraries(p1_project PRIVATE raylib)
