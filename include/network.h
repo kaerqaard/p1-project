@@ -5,7 +5,7 @@
 #ifndef P1_PROJECT_NETWORK_H
 #define P1_PROJECT_NETWORK_H
 
-#define amount_of_nodes 5
+#define amount_of_nodes 10
 #define period 10000
 
 typedef enum {
@@ -19,10 +19,16 @@ typedef enum {
     connected = 1,
 } connected_e;
 
+typedef enum {
+    elder = 0,
+    young = 1
+} age_e;
+
 typedef struct {
     int id;
     SIR_e status;
     int infected_connections;
+    age_e age_group;
 } node_s;
 
 void create_network(node_s nodes[amount_of_nodes], int connections[amount_of_nodes][amount_of_nodes]);

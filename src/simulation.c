@@ -24,14 +24,14 @@ void calculate_rates(node_s N[amount_of_nodes]) {
         //for (int j = i + 1; j < amount_of_nodes; j++) { // for loop to go through every element in 2d array
             if (N[i].status == S && N[i].infected_connections > 0) {
                 for (int t = 0; t < N[i].infected_connections; t++) { //generates random number and compares
-                    int chance = rand() % 101;                           //that to beta and changes S to I if true
-                    if (chance <= beta) {
+                    int chance = rand() % 100;                           //that to beta and changes S to I if true
+                    if (chance < beta) {
                         N[i].status = I;
                     }
                 }
             } else if (N[i].status == I) { //generates random number and changes I to R if necessary
-                int chance = rand() % 101;
-                if (chance <= gamma) {
+                int chance = rand() % 100;
+                if (chance < gamma) {
                     N[i].status = R;
                 }
             }

@@ -32,13 +32,24 @@ void node_status_array_print(int node_status[amount_of_nodes], node_s nodes[amou
         printf("Node: %d", i + 1);
         switch (nodes[i].status) {
             case S:
-                printf(" har status susceptible\n");
+                printf(" har status susceptible - ");
                 break;
             case I:
-                printf(" har status infected\n");
+                printf(" har status infected - ");
                 break;
             case R:
-                printf(" har status recovered\n");
+                printf(" har status recovered - ");
+                break;
+            default:
+                printf("Fejl i node_status_array_print function");
+                exit(EXIT_FAILURE);
+        }
+        switch (nodes[i].age_group) {
+            case elder:
+                printf("noden er ældre\n");
+                break;
+            case young:
+                printf("noden er ung\n");
                 break;
             default:
                 printf("Fejl i node_status_array_print function");
