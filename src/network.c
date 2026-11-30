@@ -53,7 +53,7 @@ void add_connections(node_s nodes[amount_of_nodes], int connections[amount_of_no
 
         for (int j = i + 1; j < amount_of_nodes; j++) {
             if (nodes[i].age_group == elder) {
-                temp = (rand() % 100) < 10;
+                temp = (rand() % amount_of_nodes) < 5;
                 connections[i][j] = temp;
                 connections[j][i] = temp;
                 if (temp == 1) {
@@ -61,7 +61,7 @@ void add_connections(node_s nodes[amount_of_nodes], int connections[amount_of_no
                 }
             }
             else if (nodes[i].age_group == young) {
-                temp = (rand() % 100) < 30;
+                temp = (rand() % amount_of_nodes) < 20;
                 connections[i][j] = temp;
                 connections[j][i] = temp;
                 if (temp == 1) {
