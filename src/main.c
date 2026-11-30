@@ -42,6 +42,6 @@ int main(void) {
         print_period(&iteration_periods[current_period]);
         node_status_array_print(amount_of_nodes, node_status, nodes);
     }
-    // raylib_graph_sir(periods, iteration_periods);
+    raylib_graph_sir(periods, amount_of_nodes, iteration_periods);
     return 0;
 }
