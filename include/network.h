@@ -23,7 +23,7 @@ typedef enum {
 } age_e;
 
 typedef struct {
-    int id;
+    int time_infected;
     SIR_e status;
     int infected_connections;
     age_e age_group;

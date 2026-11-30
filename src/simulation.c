@@ -5,7 +5,7 @@
 #include "interface.h"
 #include "network.h"
 
-void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes], current_period) {
+void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes]) {
     double beta = 0.3;
     double gamma = 0.1;
 
@@ -24,7 +24,6 @@ void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes], current_per
 
                 }
             }
-
         else if (N[i].status == I) { //generates random number and changes I to R if necessary
 
             if (N[i].status == I && N[i].age_group == elder) {

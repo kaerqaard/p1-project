@@ -35,7 +35,7 @@ int main(void) {
             break;
         }
 
-        calculate_rates(amount_of_nodes, nodes, current_period);
+        calculate_rates(amount_of_nodes, nodes);
         update_infected_connections(amount_of_nodes, nodes, connections);
         printf("Periods %d:\n", current_period);
         count_SIR(amount_of_nodes, nodes, &iteration_periods[current_period]);
