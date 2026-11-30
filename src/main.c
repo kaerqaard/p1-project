@@ -14,7 +14,7 @@ int main(void) {
     srand(time(NULL));
 
     // Iteration periods (days), 2D connections array, with the different connections to each node, Node status array at given period.
-    int periods = 365, amount_of_nodes = 10, start_infected_nodes = 1, connections[amount_of_nodes][amount_of_nodes], node_status[amount_of_nodes];
+    int periods = 365, amount_of_nodes = 10, start_infected_nodes = 1, connections[amount_of_nodes][amount_of_nodes], node_status[amount_of_nodes], current_period;
 
     // Node array for the different nodes in the network.
     node_s nodes[amount_of_nodes];
@@ -29,17 +29,17 @@ int main(void) {
     connections_matrix_print(amount_of_nodes, connections);
     node_status_array_print(amount_of_nodes, node_status, nodes);
 
-    for (int i = 1; i <= periods; i++) {
+    for (current_period = 1;  current_period <= periods; current_period++) {
         // Check whether the previous period had any infected nodes.
-        if (iteration_periods[i - 1].infected_nodes == 0) {
+        if (iteration_periods[current_period - 1].infected_nodes == 0) {
             break;
         }
 
         calculate_rates(amount_of_nodes, nodes);
         update_infected_connections(amount_of_nodes, nodes, connections);
-        printf("Periods %d:\n", i);
-        count_SIR(amount_of_nodes, nodes, &iteration_periods[i]);
-        print_period(&iteration_periods[i]);
+        printf("Periods %d:\n", current_period);
+        count_SIR(amount_of_nodes, nodes, &iteration_periods[current_period]);
+        print_period(&iteration_periods[current_period]);
         node_status_array_print(amount_of_nodes, node_status, nodes);
     }
     // raylib_graph_sir(periods, iteration_periods);
