@@ -5,7 +5,7 @@
 #include "interface.h"
 #include "network.h"
 
-void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes]) {
+void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes], current_period) {
     double beta = 0.3;
     double gamma = 0.1;
 
