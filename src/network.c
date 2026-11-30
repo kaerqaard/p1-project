@@ -7,7 +7,6 @@
 void create_network(int amount_of_nodes, int infected_nodes, node_s nodes[amount_of_nodes], int connections[amount_of_nodes][amount_of_nodes]) {
     // Loop that gives each element in the struct, values.
     for (int i = 0; i < amount_of_nodes; i++) {
-        nodes[i].id = i;
         nodes[i].status = S;
         nodes[i].infected_connections = 0;
     }

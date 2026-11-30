@@ -29,7 +29,7 @@ int main(void) {
     connections_matrix_print(amount_of_nodes, connections);
     node_status_array_print(amount_of_nodes, node_status, nodes);
 
-    for (current_period = 1;  current_period <= periods; current_period++) {
+    for (current_period = 1; current_period <= periods; current_period++) {
         // Check whether the previous period had any infected nodes.
         if (iteration_periods[current_period - 1].infected_nodes == 0) {
             break;
