@@ -14,6 +14,24 @@ void raylib_graph_sir (int period, iteration_status_s SIR_period[period])
     // opdateres 60 gange i sekundet
     SetTargetFPS(60);
 
+    // grafens start punkt
+    int graph_x = 50;
+    int graph_y = 600;
+
+    // grafens højde og bredde
+    int graph_height = 550;
+    int graph_width = 950;
+
+    // bestemmer antal pixels pr. person
+    float y_scale = (float) graph_height / amount_of_nodes;
+    float y = graph_y - (3 * y_scale);
+
+    // bestemmer antal pixels pr. periode
+    float x_scale = (float) graph_width / 10;
+    float x = graph_x + (3 * x_scale);
+
+    // for (int )
+
     while (!WindowShouldClose()) {
         BeginDrawing();
 
