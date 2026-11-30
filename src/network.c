@@ -4,9 +4,7 @@
 #include "network.h"
 #include "stdlib.h"
 
-void create_network(node_s nodes[amount_of_nodes], int connections[amount_of_nodes][amount_of_nodes]) {
-    int infected_nodes = 1;
-
+void create_network(int amount_of_nodes, int infected_nodes, node_s nodes[amount_of_nodes], int connections[amount_of_nodes][amount_of_nodes]) {
     // Loop that gives each element in the struct, values.
     for (int i = 0; i < amount_of_nodes; i++) {
         nodes[i].id = i;
@@ -26,10 +24,10 @@ void create_network(node_s nodes[amount_of_nodes], int connections[amount_of_nod
         }
     }
 
-    add_connections(nodes, connections);
+    add_connections(amount_of_nodes, nodes, connections);
 }
 
-void add_connections(node_s nodes[amount_of_nodes], int connections[amount_of_nodes][amount_of_nodes]) {
+void add_connections(int amount_of_nodes, node_s nodes[amount_of_nodes], int connections[amount_of_nodes][amount_of_nodes]) {
     int temp;
     int young_amount = 0;
     int elder_amount = 0;
@@ -71,23 +69,15 @@ void add_connections(node_s nodes[amount_of_nodes], int connections[amount_of_no
         }
     }
 
-    printf("elder amount: %d\n", elder_amount);
-    printf("young amount: %d\n", young_amount);
-
-    printf("elder real: %d\n", elder_real);
-    printf("young real: %d\n", young_real);
-
     // Skal kunne tjekke om en node har en connection, for hvis den ikke har nogen connection, skal den tvinges til at have minimum 1. En node må ikke være isoleret.
 
     // Create a chance of nodes getting more connections on average (adds young and elderly status in the struct).
 
 
-    update_infected_connections(nodes, connections);
+    update_infected_connections(amount_of_nodes, nodes, connections);
 }
 
-void update_infected_connections(node_s nodes[amount_of_nodes], int connections[amount_of_nodes][amount_of_nodes]) {
-
-
+void update_infected_connections(int amount_of_nodes, node_s nodes[amount_of_nodes], int connections[amount_of_nodes][amount_of_nodes]) {
     // Checks if there is a connection and if there is, is it an infection connection, and assigns that to the specific node.
     for (int i = 0; i < amount_of_nodes; i++) {
         for (int j = i + 1; j < amount_of_nodes; j++) {

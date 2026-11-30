@@ -9,7 +9,7 @@ typedef struct {
     int dead_nodes;
 } iteration_status_s;
 
-void calculate_rates (node_s nodes[amount_of_nodes]);
-void count_SIR(node_s nodes[amount_of_nodes], iteration_status_s* iteration_periods);
+void calculate_rates (int amount_of_nodes, node_s nodes[amount_of_nodes]);
+void count_SIR(int amount_of_nodes, node_s nodes[amount_of_nodes], iteration_status_s* iteration_periods);
 #endif //P1_PROJECT_SIMULATION_H
 

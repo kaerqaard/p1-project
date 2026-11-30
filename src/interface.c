@@ -5,14 +5,14 @@
 #include <stdlib.h>
 
 void print_period(iteration_status_s* iteration_periods) {
-    printf("Susceptible nodes er: %d\n", iteration_periods->susceptible_nodes);
-    printf("Infected nodes er: %d\n", iteration_periods->infected_nodes);
-    printf("Recovered nodes er: %d\n", iteration_periods->recovered_nodes);
-    printf("Doede nodes er: %d\n", iteration_periods->dead_nodes);
+    printf("Susceptible nodes are: %d\n", iteration_periods->susceptible_nodes);
+    printf("Infected nodes are: %d\n", iteration_periods->infected_nodes);
+    printf("Recovered nodes are: %d\n", iteration_periods->recovered_nodes);
+    printf("Dead nodes are: %d\n", iteration_periods->dead_nodes);
     printf("\n");
 }
 
-void connections_matrix_print(int connections[amount_of_nodes][amount_of_nodes]) {
+void connections_matrix_print(int amount_of_nodes, int connections[amount_of_nodes][amount_of_nodes]) {
     printf("Connection matrix:\n");
     for (int i = 0; i < amount_of_nodes; i++) {
         printf("[");
@@ -27,22 +27,22 @@ void connections_matrix_print(int connections[amount_of_nodes][amount_of_nodes])
     printf("\n");
 }
 
-void node_status_array_print(int node_status[amount_of_nodes], node_s nodes[amount_of_nodes]) {
+void node_status_array_print(int amount_of_nodes, int node_status[amount_of_nodes], node_s nodes[amount_of_nodes]) {
     for (int i = 0; i < amount_of_nodes; i++) {
         node_status[i] = nodes[i].status;
         printf("Node: %d", i + 1);
         switch (nodes[i].status) {
             case S:
-                printf(" har status susceptible - ");
+                printf(" is susceptible - ");
                 break;
             case I:
-                printf(" har status infected - ");
+                printf(" is infected - ");
                 break;
             case R:
-                printf(" har status recovered - ");
+                printf(" is recovered - ");
                 break;
             case D:
-                printf(" har status doed - ");
+                printf(" is dead - ");
                 break;
             default:
                 printf("Fejl i node_status_array_print function");
@@ -50,10 +50,10 @@ void node_status_array_print(int node_status[amount_of_nodes], node_s nodes[amou
         }
         switch (nodes[i].age_group) {
             case elder:
-                printf("noden er gammel\n");
+                printf("the node is old\n");
                 break;
             case young:
-                printf("noden er ung\n");
+                printf("the node is young\n");
                 break;
             default:
                 printf("Fejl i node_status_array_print function");

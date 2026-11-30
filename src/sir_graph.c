@@ -7,7 +7,7 @@
 #include "simulation.h"
 #include "network.h"
 
-void raylib_graph_sir (iteration_status_s SIR_period[period])
+void raylib_graph_sir (int period, iteration_status_s SIR_period[period])
 {
     // opratter et vindue på 1050X650 og kalder den graph_sir.
     InitWindow(1050, 650, "graph_sir");

@@ -5,9 +5,6 @@
 #ifndef P1_PROJECT_NETWORK_H
 #define P1_PROJECT_NETWORK_H
 
-#define amount_of_nodes 700
-#define period 365
-
 typedef enum {
     S = 0,
     I = 1,
@@ -32,8 +29,8 @@ typedef struct {
     age_e age_group;
 } node_s;
 
-void create_network(node_s nodes[amount_of_nodes], int connections[amount_of_nodes][amount_of_nodes]);
-void add_connections(node_s nodes[amount_of_nodes], int connections[amount_of_nodes][amount_of_nodes]);
-void update_infected_connections(node_s nodes[amount_of_nodes], int connections[amount_of_nodes][amount_of_nodes]);
+void create_network(int amount_of_nodes, int infected_nodes, node_s nodes[amount_of_nodes], int connections[amount_of_nodes][amount_of_nodes]);
+void add_connections(int amount_of_nodes, node_s nodes[amount_of_nodes], int connections[amount_of_nodes][amount_of_nodes]);
+void update_infected_connections(int amount_of_nodes, node_s nodes[amount_of_nodes], int connections[amount_of_nodes][amount_of_nodes]);
 
 #endif //P1_PROJECT_NETWORK_H

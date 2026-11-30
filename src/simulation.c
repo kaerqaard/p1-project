@@ -4,15 +4,8 @@
 #include <time.h>
 #include "interface.h"
 #include "network.h"
-/*
-struct N {
-    int id;
-    enum status {S, I, R} status;
-    int infected_connections;
-};
-*/
 
-void calculate_rates(node_s N[amount_of_nodes]) {
+void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes]) {
     double beta = 0.3;
     double gamma = 0.1;
 
@@ -56,7 +49,7 @@ void calculate_rates(node_s N[amount_of_nodes]) {
         }
 }
 
-void count_SIR(node_s nodes[amount_of_nodes], iteration_status_s* iteration_periods) {
+void count_SIR(int amount_of_nodes, node_s nodes[amount_of_nodes], iteration_status_s* iteration_periods) {
     iteration_periods->susceptible_nodes = 0;
     iteration_periods->infected_nodes = 0;
     iteration_periods->recovered_nodes = 0;
