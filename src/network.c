@@ -27,37 +27,38 @@ void create_network(int amount_of_nodes, int infected_nodes, node_s nodes[amount
     int amount_of_young_people = 0;
     int amount_of_elderly_people = 0;
     int amount_of_adult_people = 0;
+    double chance;
 
     for (int i = 0; i < amount_of_nodes; i++) {
-        double chance = rand() % 100;
+        chance = rand() % 100;
 
         if (chance < 21.25) {
             nodes[i].age_group = young;
             amount_of_young_people++;
         }
-        else if (chance < 21.25 && chance > 72.57) {
+        else if (chance >= 21.25 && chance <= 72.57) {
             nodes[i].age_group = adult;
-            amount_of_elderly_people++;
+            amount_of_adult_people++;
         }
         else {
             nodes[i].age_group = elder;
-            amount_of_adult_people++;
+            amount_of_elderly_people++;
         }
     }
 
     printf("Amount of young people in the network: %d\n", amount_of_young_people);
     printf("Amount of adult people in the network: %d\n", amount_of_adult_people);
-    printf("Amount of elderly people in the network: %d\n", amount_of_elderly_people);
+    printf("Amount of elderly people in the network: %d\n\n", amount_of_elderly_people);
 
     add_connections(amount_of_nodes, nodes, connections);
 }
 
 void add_connections(int amount_of_nodes, node_s nodes[amount_of_nodes], int connections[amount_of_nodes][amount_of_nodes]) {
     int temp;
-    int young_amount = 0;
-    int elder_amount = 0;
-    int young_real = 0;
-    int elder_real = 0;
+
+    int amount_of_elder_connections = 0;
+    int amount_of_adult_connections = 0;
+    int amount_of_young_connections = 0;
 
     // Creates a 2d array, that makes a random connection to other nodes.
     for (int i = 0; i < amount_of_nodes; i++) {
@@ -66,14 +67,26 @@ void add_connections(int amount_of_nodes, node_s nodes[amount_of_nodes], int con
                 temp = (rand() % amount_of_nodes) < 6;
                 connections[i][j] = temp;
                 connections[j][i] = temp;
+                if (temp == 1) amount_of_elder_connections++;
             }
             else if (nodes[i].age_group == young) {
                 temp = (rand() % amount_of_nodes) < 20;
                 connections[i][j] = temp;
                 connections[j][i] = temp;
+                if (temp == 1) amount_of_young_connections++;
+            }
+            else {
+                temp = (rand() % amount_of_nodes) < 20;
+                connections[i][j] = temp;
+                connections[j][i] = temp;
+                if (temp == 1) amount_of_adult_connections++;
             }
         }
     }
+
+    printf("Elder amount of connections: %d\n", amount_of_elder_connections);
+    printf("Young amount of connections: %d\n", amount_of_young_connections);
+    printf("Adult amount of connections: %d\n\n", amount_of_adult_connections);
 
     // Skal kunne tjekke om en node har en connection, for hvis den ikke har nogen connection, skal den tvinges til at have minimum 1. En node må ikke være isoleret.
 
@@ -96,12 +109,10 @@ void update_infected_connections(
     for (int i = 0; i < amount_of_nodes; i++) {
         for (int j = i + 1; j < amount_of_nodes; j++) {
             if (connections[i][j] == connected) {
-
                 if (nodes[i].status == I) {
                     nodes[j].infected_connections++;
                 }
-
-                if (nodes[j].status == I) {
+                else if (nodes[j].status == I) {
                     nodes[i].infected_connections++;
                 }
                 else if (nodes[i].status == R) {

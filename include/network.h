@@ -18,9 +18,9 @@ typedef enum {
 } connected_e;
 
 typedef enum {
-    elder = 0, // 65+
+    elder = 0, // 60+
     young = 1, // 0 - 20
-    adult = 2 // 20+ - 65
+    adult = 2 // 20 - 60
 } age_e;
 
 typedef struct {

@@ -50,10 +50,13 @@ void node_status_array_print(int amount_of_nodes, int node_status[amount_of_node
         }
         switch (nodes[i].age_group) {
             case elder:
-                printf("the node is old\n");
+                printf("the node is elderly\n");
                 break;
             case young:
                 printf("the node is young\n");
+                break;
+            case adult:
+                printf("the node is adult\n");
                 break;
             default:
                 printf("Fejl i node_status_array_print function");
