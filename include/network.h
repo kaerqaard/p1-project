@@ -13,6 +13,11 @@ typedef enum {
 } SIR_e;
 
 typedef enum {
+    is_vaccinated = 1,
+    not_vaccinated = 0
+} vaccinated_e;
+
+typedef enum {
     not_connected = 0,
     connected = 1,
 } connected_e;
@@ -26,6 +31,7 @@ typedef enum {
 typedef struct {
     int time_infected;
     SIR_e status;
+    vaccinated_e vaccinated;
     int infected_connections;
     age_e age_group;
 } node_s;

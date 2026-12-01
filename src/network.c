@@ -131,3 +131,20 @@ void update_infected_connections(
         }
     }
 }
+
+double calculate_kappa(int amount_of_nodes, node_s nodes[amount_of_nodes]) {
+    double sum_k = 0.0;
+    double sum_k_squared = 0.0;
+
+    for (int i = 0; i < amount_of_nodes; i++) {
+        double k = nodes[i].connection_count;
+
+        sum_k += k;
+        sum_k_squared += k * k;
+    }
+
+    double mean_k = sum_k / amount_of_nodes;
+    double mean_k_squared = sum_k_squared / amount_of_nodes;
+
+    return (mean_k_squared - mean_k) / mean_k;
+}
