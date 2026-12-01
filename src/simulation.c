@@ -6,7 +6,7 @@
 #include "network.h"
 
 void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes]) {
-    double beta = 0.3;
+    double beta = 0.2;
     double gamma = 0.1;
 
     // srand(time(NULL)); //makes seed
@@ -14,47 +14,54 @@ void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes]) {
     gamma = gamma * 100;
 
     for (int i = 0; i < amount_of_nodes; i++) {
-        //for (int j = i + 1; j < amount_of_nodes; j++) { // for loop to go through every element in 2d array
-            if (N[i].status == S && N[i].infected_connections > 0) {
-                for (int t = 0; t < N[i].infected_connections; t++) { //generates random number and compares
-                    int chance = rand() % 100;                           //that to beta and changes S to I if true
-                    if (chance < beta) {
-                        N[i].status = I;
-                    }
-
+        if (N[i].status == S && N[i].infected_connections > 0) {
+            for (int t = 0; t < N[i].infected_connections; t++) { //generates random number and compares
+                int chance = rand() % 100;                           //that to beta and changes S to I if true
+                if (chance < beta) {
+                    N[i].status = I;
+                    N[i].time_infected = 0;
                 }
+
             }
+        }
         else if (N[i].status == I) { //generates random number and changes I to R if necessary
+
+            N[i].time_infected++;
 
             if (N[i].status == I && N[i].age_group == elder) {
                 int chance = rand() % 100;
-                if (chance < 2) {
+                if (chance < 1) {
                     N[i].status = D;
                 }
             }
 
             else if (N[i].status == I && N[i].age_group == young) {
                 int chance = rand() % 1000;
-                if (chance < 2) {
+                if (chance < 1) {
                     N[i].status = D;
                 }
             }
 
-            int chance = rand() % 100;
+            if (N[i].time_infected >= 10) {
+                int chance = rand() % 100;
                 if (chance < gamma && N[i].status == I) {
                     N[i].status = R;
                 }
             }
         }
+    }
 }
 
-void count_SIR(int amount_of_nodes, node_s nodes[amount_of_nodes], iteration_status_s* iteration_periods) {
-    iteration_periods->susceptible_nodes = 0;
-    iteration_periods->infected_nodes = 0;
-    iteration_periods->recovered_nodes = 0;
-    iteration_periods->dead_nodes = 0;
 
-    for (int i = 0; i < amount_of_nodes; i++) {
+
+
+void count_SIR(int amount_of_nodes, node_s nodes[amount_of_nodes], iteration_status_s* iteration_periods) {
+        iteration_periods->susceptible_nodes = 0;
+        iteration_periods->infected_nodes = 0;
+        iteration_periods->recovered_nodes = 0;
+        iteration_periods->dead_nodes = 0;
+
+        for (int i = 0; i < amount_of_nodes; i++) {
             if (nodes[i].status == S) {
                 iteration_periods->susceptible_nodes++;
             }
@@ -67,5 +74,5 @@ void count_SIR(int amount_of_nodes, node_s nodes[amount_of_nodes], iteration_sta
             else if (nodes[i].status == D) {
                 iteration_periods->dead_nodes++;
             }
-    }
+        }
 }
