@@ -23,7 +23,7 @@ void create_network(int amount_of_nodes, int infected_nodes, node_s nodes[amount
         }
     }
 
-    // Makes the elderly population where there is a 80% chance of nodes being young, and 20% chance of nodes being elderly.
+    // Makes the elderly population where there is a 21.25% chance of nodes being young, and 51.32% chance of nodes being adult.
     int amount_of_young_people = 0;
     int amount_of_elderly_people = 0;
     int amount_of_adult_people = 0;
@@ -56,8 +56,6 @@ void add_connections(int amount_of_nodes, node_s nodes[amount_of_nodes], int con
     int temp;
 
     // Creates a 2d array, that makes a random connection to other nodes.
-
-    // Makes the elderly population where there is a 80% chance of nodes being young, and 20% chance of nodes being elderly.
     for (int i = 0; i < amount_of_nodes; i++) {
         for (int j = i + 1; j < amount_of_nodes; j++) {
             if (nodes[i].age_group == elder) {
