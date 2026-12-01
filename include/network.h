@@ -30,8 +30,14 @@ typedef struct {
     age_e age_group;
 } node_s;
 
+typedef struct {
+    int amount_of_young_people;
+    int amount_of_adult_people;
+    int amount_of_elderly_people;
+} amount;
+
 void create_network(int amount_of_nodes, int infected_nodes, node_s nodes[amount_of_nodes], int connections[amount_of_nodes][amount_of_nodes]);
-void add_connections(int amount_of_nodes, node_s nodes[amount_of_nodes], int connections[amount_of_nodes][amount_of_nodes]);
+void add_connections(int amount_of_nodes, node_s nodes[amount_of_nodes], int connections[amount_of_nodes][amount_of_nodes], amount population);
 void update_infected_connections(int amount_of_nodes, node_s nodes[amount_of_nodes], int connections[amount_of_nodes][amount_of_nodes]);
 
 #endif //P1_PROJECT_NETWORK_H
