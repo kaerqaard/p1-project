@@ -5,7 +5,8 @@
 #include "interface.h"
 #include "network.h"
 
-void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes]) {
+void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes], double rzero) {
+
     double beta = 0.2;
     double gamma = 0.1;
 
@@ -20,6 +21,7 @@ void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes]) {
                 if (chance < beta) {
                     N[i].status = I;
                     N[i].time_infected = 0;
+                    break;
                 }
 
             }
@@ -30,6 +32,13 @@ void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes]) {
 
             if (N[i].status == I && N[i].age_group == elder) {
                 int chance = rand() % 100;
+                if (chance < 1) {
+                    N[i].status = D;
+                }
+            }
+
+            else if (N[i].status == I && N[i].age_group == adult) {
+                int chance = rand() % 1000;
                 if (chance < 1) {
                     N[i].status = D;
                 }

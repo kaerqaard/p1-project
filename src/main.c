@@ -19,7 +19,7 @@ int main(void) {
     // 2D connections array, with the different connections to each node
     // Node status array at given period.
     int periods = 365, amount_of_nodes = 100, start_infected_nodes = 1, connections[amount_of_nodes][amount_of_nodes], node_status[amount_of_nodes], current_period;
-
+    double rzero;
     // Node array for the different nodes in the network.
     node_s nodes[amount_of_nodes];
 
