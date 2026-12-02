@@ -42,6 +42,12 @@ typedef struct {
     int amount_of_elderly_people;
 } amount;
 
+typedef struct {
+    int amount_of_elder_connections;
+    int amount_of_young_connections;
+    int amount_of_adult_connections;
+} connectionsnumber;
+
 void create_network(int amount_of_nodes, int infected_nodes, node_s nodes[amount_of_nodes], int connections[amount_of_nodes][amount_of_nodes]);
 void add_connections(int amount_of_nodes, node_s nodes[amount_of_nodes], int connections[amount_of_nodes][amount_of_nodes], amount population);
 void update_infected_connections(int amount_of_nodes, node_s nodes[amount_of_nodes], int connections[amount_of_nodes][amount_of_nodes]);

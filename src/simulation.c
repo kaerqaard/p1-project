@@ -7,18 +7,25 @@
 
 void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes], double rzero) {
 
-    double beta = 0.2;
-    double gamma = 0.1;
+    double gamma = 0.14;
+    double beta = rzero * gamma;
 
-    // srand(time(NULL)); //makes seed
-    beta = beta * 100; //sets parameters to a number between 1 and 100
-    gamma = gamma * 100;
+    beta *= 100;
+    gamma *= 100;
+
+    double vac_beta = beta / 10;
+
 
     for (int i = 0; i < amount_of_nodes; i++) {
         if (N[i].status == S && N[i].infected_connections > 0) {
             for (int t = 0; t < N[i].infected_connections; t++) { //generates random number and compares
                 int chance = rand() % 100;                           //that to beta and changes S to I if true
-                if (chance < beta) {
+                if (N[i].vaccinated == 1 && chance < vac_beta) {
+                    N[i].status = I;
+                    N[i].time_infected = 0;
+                    break;
+                }
+                else if (N[i].vaccinated == 0 && chance < beta) {
                     N[i].status = I;
                     N[i].time_infected = 0;
                     break;
@@ -31,8 +38,8 @@ void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes], double rzer
             N[i].time_infected++;
 
             if (N[i].status == I && N[i].age_group == elder) {
-                int chance = rand() % 100;
-                if (chance < 1) {
+                int chance = rand() % 1000;
+                if (chance < 5) {
                     N[i].status = D;
                 }
             }
