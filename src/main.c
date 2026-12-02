@@ -32,11 +32,11 @@ int main(void) {
     printf("Base case:\n");
     count_SIR(amount_of_nodes, nodes, iteration_periods, 0);
     print_period(&iteration_periods[0]);
-    connections_matrix_print(amount_of_nodes, connections);
-    node_status_array_print(amount_of_nodes, node_status, nodes);
+    // connections_matrix_print(amount_of_nodes, connections);
+    // node_status_array_print(amount_of_nodes, node_status, nodes);
 
     user_parameter_input(amount_of_nodes, connections, nodes);
-    connections_matrix_print(amount_of_nodes, connections);
+    // connections_matrix_print(amount_of_nodes, connections);
 
     for (current_period = 1; current_period <= periods; current_period++) {
         // Check whether the previous period had any infected nodes.
@@ -46,7 +46,7 @@ int main(void) {
         printf("Period %d:\n", current_period);
         count_SIR(amount_of_nodes, nodes, iteration_periods, current_period);
         print_period(&iteration_periods[current_period]);
-        node_status_array_print(amount_of_nodes, node_status, nodes);
+        // node_status_array_print(amount_of_nodes, node_status, nodes);
     }
 
     // raylib_graph_sir(periods, amount_of_nodes, iteration_periods);
