@@ -26,23 +26,17 @@ int main(void) {
 
     // Struct array, that keeps track of the SIR in the given period.
     iteration_status_s iteration_periods[periods + 1];
-
-    // User inputs.
-    char user_decision_parameter = 'n', user_isolation_decision, user_vaccination_decision;
+    iteration_periods->peak_infection = 0;
 
     create_network(amount_of_nodes, start_infected_nodes, nodes, connections);
     printf("Base case:\n");
-    count_SIR(amount_of_nodes, nodes, &iteration_periods[0]);
+    count_SIR(amount_of_nodes, nodes, &iteration_periods[0], current_period);
     print_period(&iteration_periods[0]);
-    // connections_matrix_print(amount_of_nodes, connections);
-    // node_status_array_print(amount_of_nodes, node_status, nodes);
+    connections_matrix_print(amount_of_nodes, connections);
+    node_status_array_print(amount_of_nodes, node_status, nodes);
 
-    if (user_decision_parameter == 'i') {
-        social_isolation(amount_of_nodes, connections, nodes, user_isolation_decision);
-    }
-    else if (user_decision_parameter == 'v') {
-        vaccination(amount_of_nodes, nodes, user_vaccination_decision);
-    }
+    user_parameter_input(amount_of_nodes, connections, nodes);
+    connections_matrix_print(amount_of_nodes, connections);
 
     for (current_period = 1; current_period <= periods; current_period++) {
         // Check whether the previous period had any infected nodes.
@@ -50,9 +44,9 @@ int main(void) {
         calculate_rates(amount_of_nodes, nodes, rzero);
         update_infected_connections(amount_of_nodes, nodes, connections);
         printf("Period %d:\n", current_period);
-        count_SIR(amount_of_nodes, nodes, &iteration_periods[current_period]);
+        count_SIR(amount_of_nodes, nodes, &iteration_periods[current_period], current_period);
         print_period(&iteration_periods[current_period]);
-        // node_status_array_print(amount_of_nodes, node_status, nodes);
+        node_status_array_print(amount_of_nodes, node_status, nodes);
     }
 
     // raylib_graph_sir(periods, amount_of_nodes, iteration_periods);

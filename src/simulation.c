@@ -68,27 +68,30 @@ void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes], double rzer
     }
 }
 
+void count_SIR(int amount_of_nodes, node_s nodes[amount_of_nodes], iteration_status_s* iteration_periods, int current_period) {
+    iteration_periods->susceptible_nodes = 0;
+    iteration_periods->infected_nodes = 0;
+    iteration_periods->recovered_nodes = 0;
+    iteration_periods->dead_nodes = 0;
 
-
-
-void count_SIR(int amount_of_nodes, node_s nodes[amount_of_nodes], iteration_status_s* iteration_periods) {
-        iteration_periods->susceptible_nodes = 0;
-        iteration_periods->infected_nodes = 0;
-        iteration_periods->recovered_nodes = 0;
-        iteration_periods->dead_nodes = 0;
-
-        for (int i = 0; i < amount_of_nodes; i++) {
-            if (nodes[i].status == S) {
-                iteration_periods->susceptible_nodes++;
-            }
-            else if (nodes[i].status == I) {
-                iteration_periods->infected_nodes++;
-            }
-            else if (nodes[i].status == R) {
-                iteration_periods->recovered_nodes++;
-            }
-            else if (nodes[i].status == D) {
-                iteration_periods->dead_nodes++;
-            }
+    for (int i = 0; i < amount_of_nodes; i++) {
+        if (nodes[i].status == S) {
+            iteration_periods->susceptible_nodes++;
         }
+        else if (nodes[i].status == I) {
+            iteration_periods->infected_nodes++;
+        }
+        else if (nodes[i].status == R) {
+            iteration_periods->recovered_nodes++;
+        }
+        else if (nodes[i].status == D) {
+            iteration_periods->dead_nodes++;
+        }
+    }
+
+    if (iteration_periods[current_period].infected_nodes > iteration_periods[current_period - 1].peak_infection) {
+        iteration_periods[current_period].peak_infection = iteration_periods[current_period].infected_nodes;
+    }
+
+    printf("Peak infection rate: %d\n", iteration_periods[current_period].peak_infection);
 }

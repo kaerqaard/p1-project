@@ -90,15 +90,9 @@ void add_connections(int amount_of_nodes, node_s nodes[amount_of_nodes], int con
         }
     }
 
-    connectionsnumber connect = {
-        amount_of_young_connections,
-        amount_of_adult_connections,
-        amount_of_elder_connections
-    };
-
-    printf("Elder amount of connections: %d\n", amount_of_elder_connections / population.amount_of_elderly_people);
-    printf("Young amount of connections: %d\n", amount_of_young_connections / population.amount_of_young_people);
-    printf("Adult amount of connections: %d\n\n", amount_of_adult_connections / population.amount_of_adult_people);
+    printf("Elder amount of connections: %d\n", amount_of_elder_connections);
+    printf("Young amount of connections: %d\n", amount_of_young_connections);
+    printf("Adult amount of connections: %d\n\n", amount_of_adult_connections);
 
     // Skal kunne tjekke om en node har en connection, for hvis den ikke har nogen connection, skal den tvinges til at have minimum 1. En node må ikke være isoleret.
 
