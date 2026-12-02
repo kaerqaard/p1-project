@@ -12,7 +12,9 @@
 
 int main(void) {
     // Seed for the random generated numbers.
-    srand(time(NULL));
+    srand(42);
+    int rand_num = rand();
+    printf("%d", rand_num);
 
     // *Iteration periods (days)
     // Amount of nodes

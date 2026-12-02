@@ -9,6 +9,8 @@ void create_network(int amount_of_nodes, int infected_nodes, node_s nodes[amount
     for (int i = 0; i < amount_of_nodes; i++) {
         nodes[i].status = S;
         nodes[i].infected_connections = 0;
+        nodes[i].vaccinated = 0;
+        nodes[i].time_infected = 0;
     }
 
     // Special case for infected nodes, as it needs to be generated randomly.
