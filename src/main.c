@@ -30,7 +30,7 @@ int main(void) {
 
     create_network(amount_of_nodes, start_infected_nodes, nodes, connections);
     printf("Base case:\n");
-    count_SIR(amount_of_nodes, nodes, &iteration_periods[0], current_period);
+    count_SIR(amount_of_nodes, nodes, iteration_periods, 0);
     print_period(&iteration_periods[0]);
     connections_matrix_print(amount_of_nodes, connections);
     node_status_array_print(amount_of_nodes, node_status, nodes);
@@ -44,7 +44,7 @@ int main(void) {
         calculate_rates(amount_of_nodes, nodes, rzero);
         update_infected_connections(amount_of_nodes, nodes, connections);
         printf("Period %d:\n", current_period);
-        count_SIR(amount_of_nodes, nodes, &iteration_periods[current_period], current_period);
+        count_SIR(amount_of_nodes, nodes, iteration_periods, current_period);
         print_period(&iteration_periods[current_period]);
         node_status_array_print(amount_of_nodes, node_status, nodes);
     }
