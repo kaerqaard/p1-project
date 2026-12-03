@@ -52,7 +52,7 @@ void social_isolation (int amount_of_nodes, int connections[amount_of_nodes][amo
             }
             break;
         default:
-            printf("Fejl i social_isolation switch.");
+            printf("Error in social_isolation switch.");
             exit(EXIT_FAILURE);
     }
 
@@ -85,5 +85,8 @@ void vaccination (int amount_of_nodes, node_s nodes[amount_of_nodes], char user_
                 }
             }
             break;
+        default:
+            printf("Error in vaccination switch.");
+            exit(EXIT_FAILURE);
     }
 }

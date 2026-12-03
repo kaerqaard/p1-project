@@ -74,9 +74,9 @@ void add_connections(int amount_of_nodes, node_s nodes[amount_of_nodes], int con
     int young_chance = 32;
     int adult_chance = 22;
 
-    double elder_young_chance = amount_of_nodes / ((elder_chance + young_chance) / 2);
-    double adult_young_chance = amount_of_nodes / ((adult_chance + young_chance) / 2);
-    double adult_elder_chance = amount_of_nodes / ((adult_chance + elder_chance) / 2);
+    double elder_young_chance = (elder_chance + young_chance) / 2;
+    double adult_young_chance = (adult_chance + young_chance) / 2;
+    double adult_elder_chance = (adult_chance + elder_chance) / 2;
 
     // Creates a 2d array, that makes a random connection to other nodes.
     for (int i = 0; i < amount_of_nodes; i++) {
@@ -141,23 +141,32 @@ void add_connections(int amount_of_nodes, node_s nodes[amount_of_nodes], int con
 }
 
 void update_infected_connections(int amount_of_nodes, node_s nodes[amount_of_nodes], int connections[amount_of_nodes][amount_of_nodes]) {
-    // Count infected connections.
+    // Step 1: Reset all infected connections.
+    for (int i = 0; i < amount_of_nodes; i++) {
+        nodes[i].infected_connections = 0;
+    }
+
+    // Step 2: Check every connection between two nodes.
     for (int i = 0; i < amount_of_nodes; i++) {
         for (int j = i + 1; j < amount_of_nodes; j++) {
-            if (nodes[i].time_infected >= days_before_infectious) {
-                if (connections[i][j] == connected) {
-                    if (nodes[i].status == I) {
-                        nodes[j].infected_connections++;
-                    }
-                    else if (nodes[j].status == I) {
-                        nodes[i].infected_connections++;
-                    }
-                    else if (nodes[i].status == R) {
-                        nodes[j].infected_connections--;
-                    }
-                    else if (nodes[j].status == R) {
-                        nodes[i].infected_connections--;
-                    }
+            // Only continue if the two nodes are connected.
+            if (connections[i][j] == connected) {
+                // Check whether node i can transmit the infection.
+                int i_is_infectious = nodes[i].status == I && nodes[i].time_infected > days_before_infectious;
+
+                // Check whether node j can transmit the infection.
+                int j_is_infectious = nodes[j].status == I && nodes[j].time_infected > days_before_infectious;
+
+                // If i is infectious and j is susceptible,
+                // increase j's infected connections.
+                if (i_is_infectious && nodes[j].status == S) {
+                    nodes[j].infected_connections++;
+                }
+
+                // If j is infectious and i is susceptible,
+                // increase i's infected connections.
+                if (j_is_infectious && nodes[i].status == S) {
+                    nodes[i].infected_connections++;
                 }
             }
         }

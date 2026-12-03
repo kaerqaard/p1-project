@@ -5,6 +5,8 @@
 #ifndef P1_PROJECT_NETWORK_H
 #define P1_PROJECT_NETWORK_H
 
+#define TARGET_ADULT_CONNECTIONS 12.0
+
 typedef enum {
     S = 0,
     I = 1,

@@ -59,9 +59,16 @@ void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes], double rzer
                     }
                 }
 
-                if (N[i].time_infected >= 10) {
-                    int chance = rand() % 100;
-                    if (chance < gamma && N[i].status == I) {
+                if (N[i].time_infected >= time_until_node_can_recover) {
+                    int chance;
+                    int temp = gamma;
+
+                    for (int k = time_until_node_can_recover; k < N[i].time_infected; k++) {
+                        temp += gamma;
+                    }
+
+                    chance = rand() % 100;
+                    if (chance < temp && N[i].status == I) {
                         N[i].status = R;
                     }
                 }
