@@ -7,14 +7,15 @@
 
 void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes], double rzero) {
 
-    double gamma = 0.14;
+    double gamma = recovery_period;
     double beta = rzero * gamma;
 
     beta *= 100;
     gamma *= 100;
 
-    double vac_beta = beta / 10;
+    beta /= infectious_period;
 
+    double vac_beta = beta / 10;
 
     for (int i = 0; i < amount_of_nodes; i++) {
         if (N[i].status == S && N[i].infected_connections > 0) {
@@ -30,38 +31,39 @@ void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes], double rzer
                     N[i].time_infected = 0;
                     break;
                 }
-
             }
         }
         else if (N[i].status == I) { //generates random number and changes I to R if necessary
 
             N[i].time_infected++;
 
-            if (N[i].status == I && N[i].age_group == elder) {
-                int chance = rand() % 1000;
-                if (chance < 5) {
-                    N[i].status = D;
+            if (N[i].time_infected > days_before_infectious) {
+                if (N[i].status == I && N[i].age_group == elder) {
+                    int chance = rand() % 1000;
+                    if (chance < 5) {
+                        N[i].status = D;
+                    }
                 }
-            }
 
-            else if (N[i].status == I && N[i].age_group == adult) {
-                int chance = rand() % 1000;
-                if (chance < 1) {
-                    N[i].status = D;
+                else if (N[i].status == I && N[i].age_group == adult) {
+                    int chance = rand() % 1000;
+                    if (chance < 1) {
+                        N[i].status = D;
+                    }
                 }
-            }
 
-            else if (N[i].status == I && N[i].age_group == young) {
-                int chance = rand() % 1000;
-                if (chance < 1) {
-                    N[i].status = D;
+                else if (N[i].status == I && N[i].age_group == young) {
+                    int chance = rand() % 1000;
+                    if (chance < 1) {
+                        N[i].status = D;
+                    }
                 }
-            }
 
-            if (N[i].time_infected >= 10) {
-                int chance = rand() % 100;
-                if (chance < gamma && N[i].status == I) {
-                    N[i].status = R;
+                if (N[i].time_infected >= 10) {
+                    int chance = rand() % 100;
+                    if (chance < gamma && N[i].status == I) {
+                        N[i].status = R;
+                    }
                 }
             }
         }

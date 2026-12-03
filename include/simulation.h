@@ -2,6 +2,10 @@
 #define P1_PROJECT_SIMULATION_H
 #include "network.h"
 
+#define infectious_period 9
+#define recovery_period 0.14
+#define days_before_infectious 5
+
 typedef struct {
     int susceptible_nodes;
     int infected_nodes;

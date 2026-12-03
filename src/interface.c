@@ -6,6 +6,17 @@
 
 #include "parameters.h"
 
+void user_input_start_variables(int* periods, int* amount_of_nodes, int* start_infected_nodes, double* rzero) {
+    printf("Enter amount of periods> ");
+    scanf("%d", periods);
+    printf("Enter the amount of nodes to be simulated> ");
+    scanf("%d", amount_of_nodes);
+    printf("Enter the amount of nodes to be infected from the start> ");
+    scanf("%d", start_infected_nodes);
+    printf("Enter the R_0 value for the disease to be simulated> ");
+    scanf("%lf", rzero);
+}
+
 void print_period(iteration_status_s* iteration_periods) {
     printf("Susceptible nodes are: %d\n", iteration_periods->susceptible_nodes);
     printf("Infected nodes are: %d\n", iteration_periods->infected_nodes);
@@ -29,7 +40,10 @@ void connections_matrix_print(int amount_of_nodes, int connections[amount_of_nod
     printf("\n");
 }
 
-void node_status_array_print(int amount_of_nodes, int node_status[amount_of_nodes], node_s nodes[amount_of_nodes]) {
+void node_status_array_print(int amount_of_nodes, node_s nodes[amount_of_nodes]) {
+    // Array that keeps track of each node's status.
+    int node_status[amount_of_nodes];
+
     for (int i = 0; i < amount_of_nodes; i++) {
         node_status[i] = nodes[i].status;
         printf("Node: %d", i + 1);

@@ -2,6 +2,8 @@
 #include <time.h>
 
 #include "network.h"
+
+#include "simulation.h"
 #include "stdlib.h"
 
 void create_network(int amount_of_nodes, int infected_nodes, node_s nodes[amount_of_nodes], int connections[amount_of_nodes][amount_of_nodes]) {
@@ -68,26 +70,61 @@ void add_connections(int amount_of_nodes, node_s nodes[amount_of_nodes], int con
     int amount_of_adult_connections = 0;
     int amount_of_young_connections = 0;
 
+    int elder_chance = 11;
+    int young_chance = 32;
+    int adult_chance = 22;
+
+    double elder_young_chance = amount_of_nodes / ((elder_chance + young_chance) / 2);
+    double adult_young_chance = amount_of_nodes / ((adult_chance + young_chance) / 2);
+    double adult_elder_chance = amount_of_nodes / ((adult_chance + elder_chance) / 2);
+
     // Creates a 2d array, that makes a random connection to other nodes.
     for (int i = 0; i < amount_of_nodes; i++) {
         for (int j = i + 1; j < amount_of_nodes; j++) {
-            if (nodes[i].age_group == elder) {
-                temp = (rand() % amount_of_nodes) < 11;
+            if ((nodes[i].age_group == elder && nodes[j].age_group == young) || (nodes[j].age_group == elder && nodes[i].age_group == young)) {
+                temp = (rand() % 100) < elder_young_chance;
                 connections[i][j] = temp;
                 connections[j][i] = temp;
-                if (temp == 1) amount_of_elder_connections++;
+                if (temp == 1) {
+                    amount_of_elder_connections++;
+                    amount_of_young_connections++;
+                }
             }
-            else if (nodes[i].age_group == young) {
-                temp = (rand() % amount_of_nodes) < 32;
+            else if ((nodes[i].age_group == young && nodes[j].age_group == adult) || (nodes[j].age_group == young && nodes[i].age_group == adult)) {
+                temp = (rand() % 100) < adult_young_chance;
+                connections[i][j] = temp;
+                connections[j][i] = temp;
+                if (temp == 1) {
+                    amount_of_young_connections++;
+                    amount_of_adult_connections++;
+                }
+            }
+            else if ((nodes[i].age_group == elder && nodes[j].age_group == adult) || (nodes[j].age_group == elder && nodes[i].age_group == adult)) {
+                temp = (rand() % 100) < adult_elder_chance;
+                connections[i][j] = temp;
+                connections[j][i] = temp;
+                if (temp == 1) {
+                    amount_of_adult_connections++;
+                    amount_of_elder_connections++;
+                }
+            }
+            else if (nodes[i].age_group == young && nodes[j].age_group == young) {
+                temp = (rand() % 100) < young_chance;
                 connections[i][j] = temp;
                 connections[j][i] = temp;
                 if (temp == 1) amount_of_young_connections++;
             }
-            else {
-                temp = (rand() % amount_of_nodes) < 22;
+            else if (nodes[i].age_group == adult && nodes[j].age_group == adult) {
+                temp = (rand() % 100) < adult_chance;
                 connections[i][j] = temp;
                 connections[j][i] = temp;
                 if (temp == 1) amount_of_adult_connections++;
+            }
+            else if (nodes[i].age_group == elder && nodes[j].age_group == elder) {
+                temp = (rand() % 100) < elder_chance;
+                connections[i][j] = temp;
+                connections[j][i] = temp;
+                if (temp == 1) amount_of_elder_connections++;
             }
         }
     }
@@ -104,27 +141,23 @@ void add_connections(int amount_of_nodes, node_s nodes[amount_of_nodes], int con
 }
 
 void update_infected_connections(int amount_of_nodes, node_s nodes[amount_of_nodes], int connections[amount_of_nodes][amount_of_nodes]) {
-
-    // Reset infected connections.
-    for (int i = 0; i < amount_of_nodes; i++) {
-        nodes[i].infected_connections = 0;
-    }
-
     // Count infected connections.
     for (int i = 0; i < amount_of_nodes; i++) {
         for (int j = i + 1; j < amount_of_nodes; j++) {
-            if (connections[i][j] == connected) {
-                if (nodes[i].status == I) {
-                    nodes[j].infected_connections++;
-                }
-                else if (nodes[j].status == I) {
-                    nodes[i].infected_connections++;
-                }
-                else if (nodes[i].status == R) {
-                    nodes[j].infected_connections--;
-                }
-                else if (nodes[j].status == R) {
-                    nodes[i].infected_connections--;
+            if (nodes[i].time_infected >= days_before_infectious) {
+                if (connections[i][j] == connected) {
+                    if (nodes[i].status == I) {
+                        nodes[j].infected_connections++;
+                    }
+                    else if (nodes[j].status == I) {
+                        nodes[i].infected_connections++;
+                    }
+                    else if (nodes[i].status == R) {
+                        nodes[j].infected_connections--;
+                    }
+                    else if (nodes[j].status == R) {
+                        nodes[i].infected_connections--;
+                    }
                 }
             }
         }
