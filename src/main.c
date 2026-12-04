@@ -7,7 +7,6 @@
 #include "sir_test.h"
 #include "network.h"
 #include "simulation.h"
-#include "utils.h"
 #include "sir_graph.h"
 
 int main(void) {
