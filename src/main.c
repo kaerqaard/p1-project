@@ -12,7 +12,7 @@
 
 int main(void) {
     // Seed for the random generated numbers.
-    srand(67);
+    srand(time(NULL));
 
     // Initialize the variables the user needs to enter from the start.
     int periods, amount_of_nodes, start_infected_nodes;
@@ -32,7 +32,7 @@ int main(void) {
 
     // Struct array, that keeps track of the SIR in the given period.
     iteration_status_s iteration_periods[periods + 1];
-    iteration_periods->peak_infection = 0;
+    iteration_periods[0].peak_infection = 0;
 
     // Creates the first network and prints everything to the terminal (base case)
     create_network(amount_of_nodes, start_infected_nodes, nodes, connections);
