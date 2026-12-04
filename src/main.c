@@ -62,7 +62,7 @@ int main(void) {
         print_period(&iteration_periods[current_period]);
     }
 
-    // raylib_graph_sir(periods, amount_of_nodes, iteration_periods);
+    //raylib_graph_sir(periods, amount_of_nodes, iteration_periods);
 
     return 0;
 }
