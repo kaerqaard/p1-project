@@ -5,9 +5,9 @@
 #ifndef P1_PROJECT_NETWORK_H
 #define P1_PROJECT_NETWORK_H
 
-#define ELDER_TARGET 4.0
+#define ELDER_TARGET 5.5
 #define ADULT_TARGET 12.0
-#define YOUNG_TARGET 16.0
+#define YOUNG_TARGET 15.0
 #define CHANCE(p) (((double)rand() / ((double)RAND_MAX + 1.0)) < (p))
 
 typedef enum {
