@@ -17,8 +17,13 @@ void create_network(int amount_of_nodes, int infected_nodes, node_s nodes[amount
     }
 
     // Special case for infected nodes, as it needs to be generated randomly.
-    for (int i = 0; i < infected_nodes; i++) {
-        nodes[(rand() % (amount_of_nodes))].status = I;
+    for (int i = 0; i < infected_nodes;) {
+        int node_choose = rand() % amount_of_nodes;
+
+        if (nodes[node_choose].status == S) {
+            nodes[node_choose].status = I;
+            i++;
+        }
     }
 
     // Makes a 2d connection array, where every node is not connected.
@@ -146,10 +151,10 @@ void update_infected_connections(int amount_of_nodes, node_s nodes[amount_of_nod
             // Only continue if the two nodes are connected.
             if (connections[i][j] == connected) {
                 // Check whether node i can transmit the infection.
-                int i_is_infectious = nodes[i].status == I && nodes[i].time_infected > days_before_infectious;
+                int i_is_infectious = nodes[i].status == I && nodes[i].time_infected >= days_before_infectious;
 
                 // Check whether node j can transmit the infection.
-                int j_is_infectious = nodes[j].status == I && nodes[j].time_infected > days_before_infectious;
+                int j_is_infectious = nodes[j].status == I && nodes[j].time_infected >= days_before_infectious;
 
                 // If i is infectious and j is susceptible,
                 // increase j's infected connections.

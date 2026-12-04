@@ -21,12 +21,12 @@ void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes], double rzer
         if (N[i].status == S && N[i].infected_connections > 0) {
             for (int t = 0; t < N[i].infected_connections; t++) { //generates random number and compares
                 int chance = rand() % 100;                           //that to beta and changes S to I if true
-                if (N[i].vaccinated == 1 && chance < vac_beta) {
+                if (N[i].vaccinated == is_vaccinated && chance < vac_beta) {
                     N[i].status = I;
                     N[i].time_infected = 0;
                     break;
                 }
-                else if (N[i].vaccinated == 0 && chance < beta) {
+                else if (N[i].vaccinated == not_vaccinated && chance < beta) {
                     N[i].status = I;
                     N[i].time_infected = 0;
                     break;
@@ -59,7 +59,7 @@ void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes], double rzer
                     }
                 }
 
-                if (N[i].time_infected >= time_until_node_can_recover) {
+                if (N[i].time_infected > time_until_node_can_recover) {
                     int chance;
                     int temp = gamma;
 
@@ -76,7 +76,6 @@ void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes], double rzer
         }
     }
 }
-
 
 void count_SIR(int amount_of_nodes, node_s nodes[amount_of_nodes], iteration_status_s* iteration_periods, int current_period) {
 
