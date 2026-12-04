@@ -5,7 +5,10 @@
 #ifndef P1_PROJECT_NETWORK_H
 #define P1_PROJECT_NETWORK_H
 
-#define TARGET_ADULT_CONNECTIONS 12.0
+#define ELDER_TARGET 4.0
+#define ADULT_TARGET 12.0
+#define YOUNG_TARGET 16.0
+#define CHANCE(p) (((double)rand() / ((double)RAND_MAX + 1.0)) < (p))
 
 typedef enum {
     S = 0,
@@ -15,8 +18,8 @@ typedef enum {
 } SIR_e;
 
 typedef enum {
-    is_vaccinated = 1,
-    not_vaccinated = 0
+    not_vaccinated = 0,
+    is_vaccinated = 1
 } vaccinated_e;
 
 typedef enum {
@@ -42,7 +45,7 @@ typedef struct {
     int amount_of_young_people;
     int amount_of_adult_people;
     int amount_of_elderly_people;
-} amount;
+} population_amount_s;
 
 typedef struct {
     int amount_of_elder_connections;
@@ -51,7 +54,7 @@ typedef struct {
 } connectionsnumber;
 
 void create_network(int amount_of_nodes, int infected_nodes, node_s nodes[amount_of_nodes], int connections[amount_of_nodes][amount_of_nodes]);
-void add_connections(int amount_of_nodes, node_s nodes[amount_of_nodes], int connections[amount_of_nodes][amount_of_nodes], amount population);
+void add_connections(int amount_of_nodes, node_s nodes[amount_of_nodes], int connections[amount_of_nodes][amount_of_nodes], population_amount_s population);
 void update_infected_connections(int amount_of_nodes, node_s nodes[amount_of_nodes], int connections[amount_of_nodes][amount_of_nodes]);
 
 #endif //P1_PROJECT_NETWORK_H

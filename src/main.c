@@ -12,7 +12,7 @@
 
 int main(void) {
     // Seed for the random generated numbers.
-    srand(time(NULL));
+    srand(67);
 
     // Initialize the variables the user needs to enter from the start.
     int periods, amount_of_nodes, start_infected_nodes;

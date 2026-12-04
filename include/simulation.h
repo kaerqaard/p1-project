@@ -17,5 +17,6 @@ typedef struct {
 
 void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes], double rzero);
 void count_SIR(int amount_of_nodes, node_s nodes[amount_of_nodes], iteration_status_s* iteration_periods, int current_period);
+
 #endif //P1_PROJECT_SIMULATION_H
 

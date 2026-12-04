@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <time.h>
+#include <math.h>
 
 #include "network.h"
 
@@ -28,9 +29,8 @@ void create_network(int amount_of_nodes, int infected_nodes, node_s nodes[amount
     }
 
     // Makes the elderly population where there is a 21.25% chance of nodes being young, and 51.32% chance of nodes being adult.
-    int amount_of_young_people = 0;
-    int amount_of_elderly_people = 0;
-    int amount_of_adult_people = 0;
+    population_amount_s population = {0};
+
     double chance;
 
     for (int i = 0; i < amount_of_nodes; i++) {
@@ -38,51 +38,48 @@ void create_network(int amount_of_nodes, int infected_nodes, node_s nodes[amount
 
         if (chance < 21.25) {
             nodes[i].age_group = young;
-            amount_of_young_people++;
+            population.amount_of_young_people++;
         }
         else if (chance < 72.57) {
             nodes[i].age_group = adult;
-            amount_of_adult_people++;
+            population.amount_of_adult_people++;
         }
         else {
             nodes[i].age_group = elder;
-            amount_of_elderly_people++;
+            population.amount_of_elderly_people++;
         }
     }
 
-    printf("Amount of young people in the network: %d\n", amount_of_young_people);
-    printf("Amount of adult people in the network: %d\n", amount_of_adult_people);
-    printf("Amount of elderly people in the network: %d\n\n", amount_of_elderly_people);
-
-    amount population = {
-        amount_of_young_people,
-        amount_of_adult_people,
-        amount_of_elderly_people
-    };
+    printf("Amount of young people in the network: %d\n", population.amount_of_young_people);
+    printf("Amount of adult people in the network: %d\n", population.amount_of_adult_people);
+    printf("Amount of elderly people in the network: %d\n\n", population.amount_of_elderly_people);
 
     add_connections(amount_of_nodes, nodes, connections, population);
 }
 
-void add_connections(int amount_of_nodes, node_s nodes[amount_of_nodes], int connections[amount_of_nodes][amount_of_nodes], amount population) {
+void add_connections(int amount_of_nodes, node_s nodes[amount_of_nodes], int connections[amount_of_nodes][amount_of_nodes], population_amount_s population) {
     int temp;
 
     int amount_of_elder_connections = 0;
     int amount_of_adult_connections = 0;
     int amount_of_young_connections = 0;
 
-    int elder_chance = 11;
-    int young_chance = 32;
-    int adult_chance = 22;
+    // S = sum of all nodes' targets. Dividing by S makes the averages independent of the number of nodes
+    double S = ELDER_TARGET * population.amount_of_elderly_people + ADULT_TARGET * population.amount_of_adult_people + YOUNG_TARGET * population.amount_of_young_people;
 
-    double elder_young_chance = (elder_chance + young_chance) / 2;
-    double adult_young_chance = (adult_chance + young_chance) / 2;
-    double adult_elder_chance = (adult_chance + elder_chance) / 2;
+    // chance between two groups = (target of group A * target of group B) / S, capped at 1 for tiny populations
+    double elder_chance = fmin(1.0, ELDER_TARGET * ELDER_TARGET / S);
+    double young_chance = fmin(1.0, YOUNG_TARGET * YOUNG_TARGET / S);
+    double adult_chance = fmin(1.0, ADULT_TARGET * ADULT_TARGET / S);
+    double elder_young_chance = fmin(1.0, ELDER_TARGET * YOUNG_TARGET / S);
+    double adult_young_chance = fmin(1.0, ADULT_TARGET * YOUNG_TARGET / S);
+    double adult_elder_chance = fmin(1.0, ADULT_TARGET * ELDER_TARGET / S);
 
-    // Creates a 2d array, that makes a random connection to other nodes.
+    // creates a 2d array, that makes a random connection to other nodes
     for (int i = 0; i < amount_of_nodes; i++) {
         for (int j = i + 1; j < amount_of_nodes; j++) {
             if ((nodes[i].age_group == elder && nodes[j].age_group == young) || (nodes[j].age_group == elder && nodes[i].age_group == young)) {
-                temp = (rand() % 100) < elder_young_chance;
+                temp = CHANCE(elder_young_chance); // uses 0.0-1.0 chance instead of rand() % 100
                 connections[i][j] = temp;
                 connections[j][i] = temp;
                 if (temp == 1) {
@@ -91,7 +88,7 @@ void add_connections(int amount_of_nodes, node_s nodes[amount_of_nodes], int con
                 }
             }
             else if ((nodes[i].age_group == young && nodes[j].age_group == adult) || (nodes[j].age_group == young && nodes[i].age_group == adult)) {
-                temp = (rand() % 100) < adult_young_chance;
+                temp = CHANCE(adult_young_chance);
                 connections[i][j] = temp;
                 connections[j][i] = temp;
                 if (temp == 1) {
@@ -100,7 +97,7 @@ void add_connections(int amount_of_nodes, node_s nodes[amount_of_nodes], int con
                 }
             }
             else if ((nodes[i].age_group == elder && nodes[j].age_group == adult) || (nodes[j].age_group == elder && nodes[i].age_group == adult)) {
-                temp = (rand() % 100) < adult_elder_chance;
+                temp = CHANCE(adult_elder_chance);
                 connections[i][j] = temp;
                 connections[j][i] = temp;
                 if (temp == 1) {
@@ -109,33 +106,30 @@ void add_connections(int amount_of_nodes, node_s nodes[amount_of_nodes], int con
                 }
             }
             else if (nodes[i].age_group == young && nodes[j].age_group == young) {
-                temp = (rand() % 100) < young_chance;
+                temp = CHANCE(young_chance);
                 connections[i][j] = temp;
                 connections[j][i] = temp;
-                if (temp == 1) amount_of_young_connections++;
+                if (temp == 1) amount_of_young_connections += 2; // += 2 because both young nodes get a connection
             }
             else if (nodes[i].age_group == adult && nodes[j].age_group == adult) {
-                temp = (rand() % 100) < adult_chance;
+                temp = CHANCE(adult_chance);
                 connections[i][j] = temp;
                 connections[j][i] = temp;
-                if (temp == 1) amount_of_adult_connections++;
+                if (temp == 1) amount_of_adult_connections += 2; // += 2 (both adults)
             }
             else if (nodes[i].age_group == elder && nodes[j].age_group == elder) {
-                temp = (rand() % 100) < elder_chance;
+                temp = CHANCE(elder_chance);
                 connections[i][j] = temp;
                 connections[j][i] = temp;
-                if (temp == 1) amount_of_elder_connections++;
+                if (temp == 1) amount_of_elder_connections += 2; // += 2 (both elders)
             }
         }
     }
 
-    printf("Elder amount of connections: %d\n", amount_of_elder_connections);
-    printf("Young amount of connections: %d\n", amount_of_young_connections);
-    printf("Adult amount of connections: %d\n\n", amount_of_adult_connections);
-
-    // Skal kunne tjekke om en node har en connection, for hvis den ikke har nogen connection, skal den tvinges til at have minimum 1. En node må ikke være isoleret.
-
-    // Create a chance of nodes getting more connections on average (adds young and elderly status in the struct).
+    // print the average per person instead of the raw total
+    printf("Elder average connections: %.2f\n", (double)amount_of_elder_connections / population.amount_of_elderly_people);
+    printf("Young average connections: %.2f\n", (double)amount_of_young_connections / population.amount_of_young_people);
+    printf("Adult average connections: %.2f\n\n", (double)amount_of_adult_connections / population.amount_of_adult_people);
 
     update_infected_connections(amount_of_nodes, nodes, connections);
 }
