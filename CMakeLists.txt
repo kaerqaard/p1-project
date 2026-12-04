@@ -12,7 +12,6 @@ add_executable(p1_project
         src/parameters.c
         include/parameters.h
         src/simulation.c
-        src/utils.c
         include/simulation.h
         src/sir_graph.c
         include/sir_graph.h
