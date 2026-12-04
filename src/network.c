@@ -3,7 +3,6 @@
 #include <math.h>
 
 #include "network.h"
-
 #include "simulation.h"
 #include "stdlib.h"
 
@@ -41,15 +40,15 @@ void create_network(int amount_of_nodes, int infected_nodes, node_s nodes[amount
     for (int i = 0; i < amount_of_nodes; i++) {
         chance = rand() % 100;
 
-        if (chance < 21.25) {
+        if (chance < 21.10) { // The young group's distribution
             nodes[i].age_group = young;
             population.amount_of_young_people++;
         }
-        else if (chance < 72.57) {
+        else if (chance < 50.96) { // The adult group's distribution
             nodes[i].age_group = adult;
             population.amount_of_adult_people++;
         }
-        else {
+        else { // The elder group's distribution (which is the rest (27,94%))
             nodes[i].age_group = elder;
             population.amount_of_elderly_people++;
         }
