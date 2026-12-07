@@ -38,7 +38,7 @@ void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes], double rzer
                 }
             }
         }
-        else if (N[i].status == I) { // generates random number and changes I to R if necessary
+        else if (N[i].status == I) { // generates random number and changes I to R if possible for parameters and time infected
 
             N[i].time_infected++; // begins the count of the nodes time being infected
 
