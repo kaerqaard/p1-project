@@ -32,7 +32,7 @@ void create_network(int amount_of_nodes, int infected_nodes, node_s nodes[amount
         }
     }
 
-    // Makes the elderly population where there is a 21.25% chance of nodes being young, and 51.32% chance of nodes being adult.
+    // Makes the population where there is a 21.10% chance of nodes being young, and 50.96% chance of nodes being adult.
     population_amount_s population = {0};
 
     double chance;
