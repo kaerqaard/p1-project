@@ -45,21 +45,21 @@ void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes], double rzer
             if (N[i].time_infected > days_before_infectious) {
                 if (N[i].status == I && N[i].age_group == elder) {
                     int chance = rand() % 1000;
-                    if (chance < 5) {
+                    if (chance < 38) {
                         N[i].status = D;
                     }
                 }
 
                 else if (N[i].status == I && N[i].age_group == adult) {
-                    int chance = rand() % 1000;
-                    if (chance < 1) {
+                    int chance = rand() % 10000;
+                    if (chance < 8) {
                         N[i].status = D;
                     }
                 }
 
                 else if (N[i].status == I && N[i].age_group == young) {
-                    int chance = rand() % 1000;
-                    if (chance < 1) {
+                    int chance = rand() % 1000000;
+                    if (chance < 36) {
                         N[i].status = D;
                     }
                 }
