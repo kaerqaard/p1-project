@@ -7,20 +7,25 @@
 
 void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes], double rzero) {
 
+    // calculate beta using our rzero times our gamma
     double gamma = recovery_period;
     double beta = rzero * gamma;
 
     beta *= 100;
     gamma *= 100;
 
+    // spread beta over the infectious period
     beta /= infectious_period;
 
     double vac_beta = beta / 10;
 
+    // for loop for assigning each node a new status, based on statistic probability and parameters
     for (int i = 0; i < amount_of_nodes; i++) {
         if (N[i].status == S && N[i].infected_connections > 0) {
-            for (int t = 0; t < N[i].infected_connections; t++) { //generates random number and compares
-                int chance = rand() % 100;                           //that to beta and changes S to I if true
+            for (int t = 0; t < N[i].infected_connections; t++) {
+                int chance = rand() % 100; // assigns the int chance a number between 0 to 100
+
+                // gives a chance based on the parameters
                 if (N[i].vaccinated == is_vaccinated && chance < vac_beta) {
                     N[i].status = I;
                     N[i].time_infected = 0;
@@ -33,9 +38,9 @@ void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes], double rzer
                 }
             }
         }
-        else if (N[i].status == I) { //generates random number and changes I to R if necessary
+        else if (N[i].status == I) { // generates random number and changes I to R if necessary
 
-            N[i].time_infected++;
+            N[i].time_infected++; // begins the count of the nodes time being infected
 
             if (N[i].time_infected > days_before_infectious) {
                 if (N[i].status == I && N[i].age_group == elder) {
@@ -59,6 +64,7 @@ void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes], double rzer
                     }
                 }
 
+                // if the nodes has had the minimum time until recover it can begin recover
                 if (N[i].time_infected > time_until_node_can_recover) {
                     int chance;
                     int temp = gamma;
