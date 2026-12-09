@@ -11,18 +11,14 @@
 #include "sir_graph.h"
 
 int main(void) {
-    // Seed for the random generated numbers.
-
     // Initialize the variables the user needs to enter from the start.
     int periods, amount_of_nodes, start_infected_nodes;
     double rzero;
 
-
-    amount_of_nodes = 500;
+    amount_of_nodes = 1000;
     periods = 100;
-    start_infected_nodes = 5;
-    rzero = 2.5;
-
+    start_infected_nodes = 1;
+    rzero = 3.9;
 
     iteration_status_s iteration_periods[1001];
 
@@ -44,14 +40,10 @@ int main(void) {
 
     );
 
-
     raylib_graph_sir(current_period, amount_of_nodes, iteration_periods);
 
     return 0;
 }
-
-
-
 
 /*
   // Calls the user input function, that allows for user input.
@@ -81,4 +73,4 @@ int main(void) {
   // The user's optional parameter inputs (vaccination and isolation).
   user_parameter_input(amount_of_nodes, connections, nodes);
   // connections_matrix_print(amount_of_nodes, connections);
-  */
+*/

@@ -36,10 +36,10 @@ void raylib_graph_sir (int period, int amount_of_nodes, iteration_status_s SIR_p
     float x_scale = (float) graph_width / (period - 1);
 
     // Temporary variables
-    int population = 500;
-    int Initial_infected = 5;
+    int population = 1000;
+    int Initial_infected = 1;
     int input_periods = 100;
-    float rzero = 2.5f;
+    float rzero = 3.9f;
 
     int seed = 67;
     bool seed_edit = false;
@@ -57,11 +57,7 @@ void raylib_graph_sir (int period, int amount_of_nodes, iteration_status_s SIR_p
     bool periods_edit = false;
     bool infected_edit = false;
 
-
     while (!WindowShouldClose()) {
-        BeginDrawing();
-
-
         ClearBackground(RAYWHITE);
         // Draws the X and Y axes
         DrawLine(50, 600, 1000, 600, BLACK);
@@ -83,8 +79,6 @@ void raylib_graph_sir (int period, int amount_of_nodes, iteration_status_s SIR_p
         if (step_x < 1) {
             step_x = 1;
         }
-
-
 
         // Creates the numbers and tick marks on the Y-axis
         for (int i = 0; i <= amount_of_nodes; i += step_y) {
@@ -219,10 +213,6 @@ void raylib_graph_sir (int period, int amount_of_nodes, iteration_status_s SIR_p
 
             y_scale = (float) graph_height / amount_of_nodes;
             x_scale = (float) graph_width / (period > 1 ? period - 1:1);
-            if (step_x < 1) {
-                step_x = 1;
-            }
-
         }
 
         // Creates spinners and a slider for simulation parameters
@@ -242,7 +232,7 @@ void raylib_graph_sir (int period, int amount_of_nodes, iteration_status_s SIR_p
             }
 
             if (GuiSpinner((Rectangle){1140, 130, 180, 30},
-            "infected ", &Initial_infected, 5, 1000, infected_edit)) {
+            "infected ", &Initial_infected, 1, 100, infected_edit)) {
                 periods_edit = false;
                 population_edit = false;
                 infected_edit = !infected_edit;
@@ -257,7 +247,7 @@ void raylib_graph_sir (int period, int amount_of_nodes, iteration_status_s SIR_p
 
         }
 
-            GuiSlider((Rectangle){1130, 175, 200, 20}, "R0.", TextFormat("%.2f", rzero), &rzero, 0, 5);
+            GuiSlider((Rectangle){1130, 175, 200, 20}, "R0.", TextFormat("%.2f", rzero), &rzero, 0.5, 10);
 
 
         DrawLine(1080, 210, 1370, 210, BLACK);
@@ -279,10 +269,11 @@ void raylib_graph_sir (int period, int amount_of_nodes, iteration_status_s SIR_p
         DrawLine(1050, 600, 1050, 50, BLACK);
 
         // Displays the SIRD labels with their corresponding colors
-        DrawText("Susceptible", 800, 370, 20, BLUE);
-        DrawText("Infected", 800, 345, 20, RED);
-        DrawText("Recovered", 800, 320, 20, DARKGREEN);
-        DrawText("Dead", 800, 395, 20, DARKGRAY);
+        DrawText(TextFormat("Peak infections - %d", SIR_period[period - 1].peak_infection), 800, 320, 20, DARKPURPLE);
+        DrawText(TextFormat("Susceptible - %d", SIR_period[period - 1].susceptible_nodes), 800, 345, 20, BLUE);
+        DrawText(TextFormat("Infected - %d", SIR_period[period - 1].infected_nodes), 800, 370, 20, RED);
+        DrawText(TextFormat("Recovered - %d", SIR_period[period - 1].recovered_nodes), 800, 395, 20, DARKGREEN);
+        DrawText(TextFormat("Dead - %d", SIR_period[period - 1].dead_nodes), 800, 420, 20, DARKGRAY);
 
         if (GuiButton((Rectangle){1100, 630, 250, 40}, "Exit")) {
             EndDrawing();

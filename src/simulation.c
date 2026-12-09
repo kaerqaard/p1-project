@@ -1,8 +1,9 @@
-#include "simulation.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
 #include <stdbool.h>
+
+#include "simulation.h"
 #include "interface.h"
 #include "network.h"
 #include "parameters.h"
@@ -67,7 +68,7 @@ void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes], double rzer
                 }
 
                 // if the nodes has had the minimum time until recover it can begin recover
-                if (N[i].time_infected > time_until_node_can_recover) {
+                if (N[i].time_infected > time_until_node_can_recover && N[i].status != D) {
                     int chance;
                     int temp = gamma;
 

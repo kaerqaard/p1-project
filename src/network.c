@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <time.h>
 #include <math.h>
+#include <iso646.h>
 
 #include "network.h"
 #include "simulation.h"
@@ -11,7 +12,7 @@ void create_network(int amount_of_nodes, int infected_nodes, node_s nodes[amount
     for (int i = 0; i < amount_of_nodes; i++) {
         nodes[i].status = S;
         nodes[i].infected_connections = 0;
-        nodes[i].vaccinated = 0;
+        nodes[i].vaccinated = not_vaccinated;
         nodes[i].time_infected = 0;
     }
 
