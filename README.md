@@ -148,12 +148,6 @@ The random number generator is seeded from the current time when the program sta
 | `include/` | Header files, data structures, and model constants. |
 | `CMakeLists.txt` | Configures the executable and the Raylib dependency. |
 
-## Tests and graph
-
-The `test/sir_test.c` file contains a separate basic SIR calculation that reads values from standard input. It is compiled into the executable, but it is not called by the main simulation and is not configured as an automated test suite.
-
-Likewise, the Raylib graph function is present in the project, but the call to it in `src/main.c` is commented out. The normal program therefore reports results in the terminal rather than opening the graph window.
-
 ## Configuration
 
 The main model constants are defined in:
@@ -169,7 +163,3 @@ Change these values and rebuild the project to experiment with different model a
 - User input is read with `scanf` and is not comprehensively validated.
 - The graphing function and the separate basic SIR routine are included in the source but are not part of the default main execution flow.
 - This is an educational simulation, not a validated epidemiological forecasting tool. Its outcomes depend on the assumptions and parameter values implemented in the code.
-
-## License
-
-No license is currently specified in the project. Add a `LICENSE` file before distributing the project if you want to grant others explicit reuse rights.
