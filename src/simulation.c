@@ -2,8 +2,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
+#include <stdbool.h>
 #include "interface.h"
 #include "network.h"
+#include "parameters.h"
 
 void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes], double rzero) {
 
@@ -116,4 +118,76 @@ void count_SIR(int amount_of_nodes, node_s nodes[amount_of_nodes], iteration_sta
     }
 
     printf("Peak infections: %d\n", iteration_periods[current_period].peak_infection);
+}
+
+
+int run_simulation(int periods,
+    int amount_of_nodes,
+    int start_infected_nodes,
+    double rzero,
+    int seed,
+    bool Young_Vaccinated,
+    bool Adults_Vaccinated,
+    bool Elder_Vaccinated,
+
+    bool Young_Isolated,
+    bool Adults_Isolated,
+    bool Elder_Isolated,
+
+
+    iteration_status_s iteration_periods[]) {
+
+    int current_period = 0;
+
+    node_s nodes[amount_of_nodes];
+
+    int connections[amount_of_nodes][amount_of_nodes];
+
+    // making the vaccination option functional
+    create_network(amount_of_nodes, start_infected_nodes, nodes, connections);
+    if (Young_Vaccinated) {
+        vaccination(amount_of_nodes, nodes, 'y');
+    }
+    if (Adults_Vaccinated) {
+        vaccination(amount_of_nodes, nodes, 'a');
+    }
+    if (Elder_Vaccinated) {
+        vaccination(amount_of_nodes, nodes, 'e');
+    }
+
+
+    // making the isolation option functional
+    if (Young_Isolated) {
+        vaccination(amount_of_nodes, nodes, 'y');
+    }
+    if (Adults_Isolated) {
+        vaccination(amount_of_nodes, nodes, 'a');
+    }
+    if (Elder_Isolated) {
+        vaccination(amount_of_nodes, nodes, 'e');
+    }
+
+
+
+
+
+    count_SIR(amount_of_nodes, nodes, iteration_periods, current_period);
+
+    for (current_period = 1; current_period <= periods; current_period++) {
+
+        // Check whether the previous period had any infected nodes.
+        if (iteration_periods[current_period - 1].infected_nodes == 0) break;
+
+        // First calculates the rates for the given period.
+        calculate_rates(amount_of_nodes, nodes, rzero);
+
+        // Then updates the network's connections.
+        update_infected_connections(amount_of_nodes, nodes, connections);
+
+        // Rest of the functions are for printing the numbers, and counting the amount of people's status.
+        printf("Period %d:\n", current_period);
+        count_SIR(amount_of_nodes, nodes, iteration_periods, current_period);
+        print_period(&iteration_periods[current_period]);
+    }
+    return current_period;
 }

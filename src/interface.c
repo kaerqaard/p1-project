@@ -6,16 +6,7 @@
 
 #include "parameters.h"
 
-void user_input_start_variables(int* periods, int* amount_of_nodes, int* start_infected_nodes, double* rzero) {
-    printf("Enter amount of periods> ");
-    scanf("%d", periods);
-    printf("Enter the amount of nodes to be simulated> ");
-    scanf("%d", amount_of_nodes);
-    printf("Enter the amount of nodes to be infected from the start> ");
-    scanf("%d", start_infected_nodes);
-    printf("Enter the R_0 value for the disease to be simulated> ");
-    scanf("%lf", rzero);
-}
+
 
 void print_period(iteration_status_s* iteration_periods) {
     printf("Susceptible nodes are: %d\n", iteration_periods->susceptible_nodes);
@@ -88,6 +79,40 @@ void user_parameter_input(int amount_of_nodes, int connections[amount_of_nodes][
     int amount_to_be_isolated = amount_of_groups + 1;
     int amount_to_be_vaccinated = amount_of_groups + 1;
 
+
+
+
+
+
+
+    //__________________________________________________________________________
+
+    /*
+void user_input_start_variables(int* periods, int* amount_of_nodes, int* start_infected_nodes, double* rzero) {
+
+    // er fjernet midlertidtig
+
+    printf("Enter amount of periods> ");
+    scanf("%d", periods);
+    printf("Enter the amount of nodes to be simulated> ");
+    scanf("%d", amount_of_nodes);
+    printf("Enter the amount of nodes to be infected from the start> ");
+    scanf("%d", start_infected_nodes);
+    printf("Enter the R_0 value for the disease to be simulated> ");
+    scanf("%lf", rzero);
+*/
+
+
+
+
+
+
+
+
+
+
+
+    /*
     while (amount_to_be_isolated > amount_of_groups) {
         printf("Enter the amount of groups to be isolated (0 for no one)> ");
         scanf("%d", &amount_to_be_isolated);
@@ -95,6 +120,7 @@ void user_parameter_input(int amount_of_nodes, int connections[amount_of_nodes][
             printf("Cannot be over the amount of total groups.\n");
         }
     }
+
 
     if (amount_to_be_isolated > 0) {
         for (int i = 0; i < amount_to_be_isolated; i++) {
@@ -118,4 +144,5 @@ void user_parameter_input(int amount_of_nodes, int connections[amount_of_nodes][
             vaccination(amount_of_nodes, nodes, user_vaccination_decision);
         }
     }
+    */
 }
