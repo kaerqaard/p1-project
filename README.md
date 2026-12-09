@@ -1,6 +1,4 @@
 # Project Title
-Simulating a COVID-19 like epidemic in C
-
 ## Features
 Simulates a COVID-19 like epidemic using real statistics and data.
 
