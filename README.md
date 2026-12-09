@@ -21,7 +21,7 @@ The simulation also assigns each individual to an age group and lets the user ap
 - Supports social isolation by removing a proportion of connections for a selected age group.
 - Prints the number of susceptible, infected, recovered, and deceased individuals for each period.
 - Tracks the peak number of simultaneous infections.
-- Includes a Raylib-based SIR graph implementation (`src/sir_graph.c`); its call from `main.c` is currently commented out.
+- Includes a Raylib-based SIR graph implementation (`src/sir_graph.c`).
 
 ## Requirements
 
