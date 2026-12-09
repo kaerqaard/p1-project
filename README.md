@@ -1,5 +1,4 @@
 # Project Title
-## Features
 Simulates a COVID-19 like epidemic using real statistics and data.
 
 ## Inputs
