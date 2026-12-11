@@ -46,31 +46,11 @@ void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes], double rzer
             N[i].time_infected++; // begins the count of the nodes time being infected
 
             if (N[i].time_infected > days_before_infectious) {
-                if (N[i].status == I && N[i].age_group == elder) {
-                    int chance = rand() % 1000;
-                    if (chance < 38) {
-                        N[i].status = D;
-                    }
-                }
-
-                else if (N[i].status == I && N[i].age_group == adult) {
-                    int chance = rand() % 10000;
-                    if (chance < 8) {
-                        N[i].status = D;
-                    }
-                }
-
-                else if (N[i].status == I && N[i].age_group == young) {
-                    int chance = rand() % 1000000;
-                    if (chance < 36) {
-                        N[i].status = D;
-                    }
-                }
 
                 // if the nodes has had the minimum time until recover it can begin recover
-                if (N[i].time_infected > time_until_node_can_recover && N[i].status != D) {
+                if (N[i].time_infected > time_until_node_can_recover) {
                     int chance;
-                    int temp = gamma;
+                    double temp = gamma;
 
                     for (int k = time_until_node_can_recover; k < N[i].time_infected; k++) {
                         temp += gamma;
@@ -79,6 +59,33 @@ void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes], double rzer
                     chance = rand() % 100;
                     if (chance < temp && N[i].status == I) {
                         N[i].status = R;
+                        N[i].time_recovered = 0;
+                        break;
+                    }
+                }
+            }
+        }
+        else if (N[i].status == R) {
+            N[i].time_recovered++;
+            if (N[i].time_recovered == 1) {
+                if (N[i].age_group == elder) {
+                    int chance = rand() % 1000;
+                    if (chance < 38) {
+                        N[i].status = D;
+                    }
+                }
+
+                else if (N[i].age_group == adult) {
+                    int chance = rand() % 10000;
+                    if (chance < 8) {
+                        N[i].status = D;
+                    }
+                }
+
+                else if (N[i].age_group == young) {
+                    int chance = rand() % 1000000;
+                    if (chance < 36) {
+                        N[i].status = D;
                     }
                 }
             }

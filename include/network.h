@@ -35,6 +35,7 @@ typedef enum {
 
 typedef struct {
     int time_infected;
+    int time_recovered;
     SIR_e status;
     vaccinated_e vaccinated;
     int infected_connections;
