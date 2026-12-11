@@ -47,20 +47,13 @@ void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes], double rzer
 
             if (N[i].time_infected > days_before_infectious) {
 
-                // if the nodes has had the minimum time until recover it can begin recover
                 if (N[i].time_infected > time_until_node_can_recover) {
-                    int chance;
-                    double temp = gamma;
 
-                    for (int k = time_until_node_can_recover; k < N[i].time_infected; k++) {
-                        temp += gamma;
-                    }
+                    int chance = rand() % 100;
 
-                    chance = rand() % 100;
-                    if (chance < temp && N[i].status == I) {
+                    if (chance < gamma) {
                         N[i].status = R;
                         N[i].time_recovered = 0;
-                        break;
                     }
                 }
             }
