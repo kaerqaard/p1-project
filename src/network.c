@@ -45,7 +45,7 @@ void create_network(int amount_of_nodes, int infected_nodes, node_s nodes[amount
             nodes[i].age_group = young;
             population.amount_of_young_people++;
         }
-        else if (chance < 50.96) { // The adult group's distribution
+        else if (chance < (50.96 + 21.10)) { // The adult group's distribution
             nodes[i].age_group = adult;
             population.amount_of_adult_people++;
         }
@@ -132,9 +132,9 @@ void add_connections(int amount_of_nodes, node_s nodes[amount_of_nodes], int con
     }
 
     // print the average per person instead of the raw total
-    printf("Elder average connections: %.2f\n", (double)amount_of_elder_connections / population.amount_of_elderly_people);
-    printf("Young average connections: %.2f\n", (double)amount_of_young_connections / population.amount_of_young_people);
-    printf("Adult average connections: %.2f\n\n", (double)amount_of_adult_connections / population.amount_of_adult_people);
+    printf("Elder average connections: %.2f\n", (double)amount_of_elder_connections /* population.amount_of_elderly_people*/);
+    printf("Young average connections: %.2f\n", (double)amount_of_young_connections /* population.amount_of_young_people*/);
+    printf("Adult average connections: %.2f\n\n", (double)amount_of_adult_connections /* population.amount_of_adult_people*/);
 
     update_infected_connections(amount_of_nodes, nodes, connections);
 }

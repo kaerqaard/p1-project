@@ -121,7 +121,6 @@ void count_SIR(int amount_of_nodes, node_s nodes[amount_of_nodes], iteration_sta
     printf("Peak infections: %d\n", iteration_periods[current_period].peak_infection);
 }
 
-
 int run_simulation(int periods,
     int amount_of_nodes,
     int start_infected_nodes,
@@ -155,22 +154,17 @@ int run_simulation(int periods,
     if (Elder_Vaccinated) {
         vaccination(amount_of_nodes, nodes, 'e');
     }
-
-
+    
     // making the isolation option functional
     if (Young_Isolated) {
-        vaccination(amount_of_nodes, nodes, 'y');
+        social_isolation(amount_of_nodes, connections, nodes, 'y');
     }
     if (Adults_Isolated) {
-        vaccination(amount_of_nodes, nodes, 'a');
+        social_isolation(amount_of_nodes, connections, nodes, 'a');
     }
     if (Elder_Isolated) {
-        vaccination(amount_of_nodes, nodes, 'e');
+        social_isolation(amount_of_nodes, connections, nodes, 'e');
     }
-
-
-
-
 
     count_SIR(amount_of_nodes, nodes, iteration_periods, current_period);
 

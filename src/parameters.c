@@ -12,9 +12,16 @@ void social_isolation (int amount_of_nodes, int connections[amount_of_nodes][amo
         case 'y':
             for (int i = 0; i < amount_of_nodes; i++) {
                 for (int j = i + 1; j < amount_of_nodes; j++) {
-                    if (nodes[i].age_group == young && connections[i][j] == 1) {
-                        percent_of_nodes_to_be_isolated = (rand() % 100) < 60;
-                        if (percent_of_nodes_to_be_isolated == connections[i][j]) {
+                    percent_of_nodes_to_be_isolated = (rand() % 100) < 60;
+                    if ((nodes[i].age_group == young && nodes[j].age_group == young) && connections[i][j] == 1) {
+                        if (percent_of_nodes_to_be_isolated == 1) {
+                            connections[i][j] = 0;
+                            connections[j][i] = 0;
+                            amount_of_young_connections += 2;
+                        }
+                    }
+                    else if ((nodes[i].age_group == young || nodes[j].age_group == young) && connections[i][j] == 1) {
+                        if (percent_of_nodes_to_be_isolated == 1) {
                             connections[i][j] = 0;
                             connections[j][i] = 0;
                             amount_of_young_connections++;
@@ -26,9 +33,16 @@ void social_isolation (int amount_of_nodes, int connections[amount_of_nodes][amo
         case 'a':
             for (int i = 0; i < amount_of_nodes; i++) {
                 for (int j = i + 1; j < amount_of_nodes; j++) {
-                    if (nodes[i].age_group == adult && connections[i][j] == 1) {
-                        percent_of_nodes_to_be_isolated = (rand() % 100) < 60;
-                        if (percent_of_nodes_to_be_isolated == connections[i][j]) {
+                    percent_of_nodes_to_be_isolated = (rand() % 100) < 60;
+                    if ((nodes[i].age_group == adult && nodes[j].age_group == adult) && connections[i][j] == 1) {
+                        if (percent_of_nodes_to_be_isolated == 1) {
+                            connections[i][j] = 0;
+                            connections[j][i] = 0;
+                            amount_of_adult_connections += 2;
+                        }
+                    }
+                    else if ((nodes[i].age_group == adult || nodes[j].age_group == adult) && connections[i][j] == 1) {
+                        if (percent_of_nodes_to_be_isolated == 1) {
                             connections[i][j] = 0;
                             connections[j][i] = 0;
                             amount_of_adult_connections++;
@@ -40,9 +54,16 @@ void social_isolation (int amount_of_nodes, int connections[amount_of_nodes][amo
         case 'e':
             for (int i = 0; i < amount_of_nodes; i++) {
                 for (int j = i + 1; j < amount_of_nodes; j++) {
-                    if (nodes[i].age_group == elder && connections[i][j] == 1) {
-                        percent_of_nodes_to_be_isolated = (rand() % 100) < 60;
-                        if (percent_of_nodes_to_be_isolated == connections[i][j]) {
+                    percent_of_nodes_to_be_isolated = (rand() % 100) < 60;
+                    if ((nodes[i].age_group == elder && nodes[j].age_group == elder) && connections[i][j] == 1) {
+                        if (percent_of_nodes_to_be_isolated == 1) {
+                            connections[i][j] = 0;
+                            connections[j][i] = 0;
+                            amount_of_elder_connections += 2;
+                        }
+                    }
+                    else if ((nodes[i].age_group == elder || nodes[j].age_group == elder) && connections[i][j] == 1) {
+                        if (percent_of_nodes_to_be_isolated == 1) {
                             connections[i][j] = 0;
                             connections[j][i] = 0;
                             amount_of_elder_connections++;
