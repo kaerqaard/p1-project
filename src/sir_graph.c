@@ -217,7 +217,7 @@ void raylib_graph_sir (int period, int amount_of_nodes, iteration_status_s SIR_p
 
         // Creates spinners and a slider for simulation parameters
             if (GuiSpinner((Rectangle){1140, 30, 180, 30},
-            "Population  ", &population, 10, 2000, population_edit)) {
+            "Population  ", &population, 10, 100000, population_edit)) {
 
                 population_edit = !population_edit;
                 periods_edit = false;
