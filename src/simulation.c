@@ -2,13 +2,18 @@
 #include <stdlib.h>
 #include <time.h>
 #include <stdbool.h>
+#include <math.h>
 
 #include "simulation.h"
 #include "interface.h"
 #include "network.h"
 #include "parameters.h"
 
-void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes], double rzero) {
+double daily_death(double P, double n) {
+    return 1 - pow((1 - P),(1 / n));
+}
+
+void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes], double rzero, population_amount_s *amount_s) {
 
     // calculate beta using our rzero times our gamma
     double gamma = recovery_period;
@@ -26,7 +31,7 @@ void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes], double rzer
     for (int i = 0; i < amount_of_nodes; i++) {
         if (N[i].status == S && N[i].infected_connections > 0) {
             for (int t = 0; t < N[i].infected_connections; t++) {
-                int chance = rand() % 100; // assigns the int chance a number between 0 to 100
+                double chance = (double)rand() / (RAND_MAX + 1.0) * 100; // assigns the double chance a number between 0 to 100
 
                 // gives a chance based on the parameters
                 if (N[i].vaccinated == is_vaccinated && chance < vac_beta) {
@@ -45,11 +50,39 @@ void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes], double rzer
 
             N[i].time_infected++; // begins the count of the nodes time being infected
 
+            if (N[i].age_group == elder) {
+                double chance = (double)rand() / RAND_MAX;
+                double elder_death = daily_death(0.038, infectious_period + days_before_infectious);
+                if (chance < elder_death) {
+                    N[i].status = D;
+                    amount_s->amount_of_elder_deaths++;
+                    continue;
+                }
+            }
+            else if (N[i].age_group == adult) {
+                double chance = (double)rand() / RAND_MAX;
+                double adult_death = daily_death(0.0008, infectious_period + days_before_infectious);
+                if (chance < adult_death) {
+                    N[i].status = D;
+                    amount_s->amount_of_adult_deaths++;
+                    continue;
+                }
+            }
+            else if (N[i].age_group == young) {
+                double chance = (double)rand() / RAND_MAX;
+                double young_death = daily_death(0.000036, infectious_period + days_before_infectious);
+                if (chance < young_death) {
+                    N[i].status = D;
+                    amount_s->amount_of_young_deaths++;
+                    continue;
+                }
+            }
+
             if (N[i].time_infected > days_before_infectious) {
 
                 if (N[i].time_infected > time_until_node_can_recover) {
 
-                    int chance = rand() % 100;
+                    double chance = (double)rand() / (RAND_MAX + 1.0) * 100;
 
                     if (chance < gamma) {
                         N[i].status = R;
@@ -60,28 +93,6 @@ void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes], double rzer
         }
         else if (N[i].status == R) {
             N[i].time_recovered++;
-            if (N[i].time_recovered == 1) {
-                if (N[i].age_group == elder) {
-                    int chance = rand() % 1000;
-                    if (chance < 38) {
-                        N[i].status = D;
-                    }
-                }
-
-                else if (N[i].age_group == adult) {
-                    int chance = rand() % 10000;
-                    if (chance < 8) {
-                        N[i].status = D;
-                    }
-                }
-
-                else if (N[i].age_group == young) {
-                    int chance = rand() % 1000000;
-                    if (chance < 36) {
-                        N[i].status = D;
-                    }
-                }
-            }
         }
     }
 }
@@ -134,10 +145,13 @@ int run_simulation(int periods,
     bool Adults_Isolated,
     bool Elder_Isolated,
 
+    iteration_status_s iteration_periods[],
 
-    iteration_status_s iteration_periods[]) {
+    population_amount_s *amount_s) {
 
     int current_period = 0;
+
+    *amount_s = (population_amount_s){0};
 
     node_s nodes[amount_of_nodes];
 
@@ -174,7 +188,7 @@ int run_simulation(int periods,
         if (iteration_periods[current_period - 1].infected_nodes == 0) break;
 
         // First calculates the rates for the given period.
-        calculate_rates(amount_of_nodes, nodes, rzero);
+        calculate_rates(amount_of_nodes, nodes, rzero, amount_s);
 
         // Then updates the network's connections.
         update_infected_connections(amount_of_nodes, nodes, connections);

@@ -10,6 +10,8 @@
 #include "simulation.h"
 #include "sir_graph.h"
 
+population_amount_s amount_s;
+
 int main(void) {
     // Initialize the variables the user needs to enter from the start.
     int periods, amount_of_nodes, start_infected_nodes;
@@ -36,11 +38,10 @@ int main(void) {
         false, // adult isolation
         false, // elder vaccinated
 
-        iteration_periods
+        iteration_periods,
+        &amount_s);
 
-    );
-
-    raylib_graph_sir(current_period, amount_of_nodes, iteration_periods);
+    raylib_graph_sir(current_period, amount_of_nodes, iteration_periods, &amount_s);
 
     return 0;
 }

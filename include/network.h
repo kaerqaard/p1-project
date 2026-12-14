@@ -46,6 +46,9 @@ typedef struct {
     int amount_of_young_people;
     int amount_of_adult_people;
     int amount_of_elderly_people;
+    int amount_of_young_deaths;
+    int amount_of_adult_deaths;
+    int amount_of_elder_deaths;
 } population_amount_s;
 
 typedef struct {

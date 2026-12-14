@@ -17,7 +17,7 @@ typedef struct {
     int peak_infection;
 } iteration_status_s;
 
-void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes], double rzero);
+void calculate_rates(int amount_of_nodes, node_s N[amount_of_nodes], double rzero, population_amount_s *amount_s);
 void count_SIR(int amount_of_nodes, node_s nodes[amount_of_nodes], iteration_status_s* iteration_periods, int current_period);
 
 int run_simulation(
@@ -33,7 +33,8 @@ int run_simulation(
     bool Young_isolation,
     bool Adults_isolation,
     bool Elder_isolation,
-    iteration_status_s iteration_periods[]);
+    iteration_status_s iteration_periods[],
+    population_amount_s *amount_s);
 
 #endif //P1_PROJECT_SIMULATION_H
 

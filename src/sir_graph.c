@@ -13,7 +13,7 @@
 
 
 
-void raylib_graph_sir (int period, int amount_of_nodes, iteration_status_s SIR_period[period]) {
+void raylib_graph_sir (int period, int amount_of_nodes, iteration_status_s SIR_period[period], population_amount_s *amount_s) {
 
     // Creates a 1400x700 window and names it graph_sir.
     InitWindow(1400, 700, "graph_sir");
@@ -206,8 +206,8 @@ void raylib_graph_sir (int period, int amount_of_nodes, iteration_status_s SIR_p
                 Young_isolation,
                 Adults_isolation,
                 Elder_isolation,
-                SIR_period
-                );
+                SIR_period,
+                amount_s);
 
             amount_of_nodes = population;
 
@@ -274,6 +274,11 @@ void raylib_graph_sir (int period, int amount_of_nodes, iteration_status_s SIR_p
         DrawText(TextFormat("Infected - %d", SIR_period[period - 1].infected_nodes), 800, 370, 20, RED);
         DrawText(TextFormat("Recovered - %d", SIR_period[period - 1].recovered_nodes), 800, 395, 20, DARKGREEN);
         DrawText(TextFormat("Dead - %d", SIR_period[period - 1].dead_nodes), 800, 420, 20, DARKGRAY);
+
+        DrawText(TextFormat("Elder deaths - %d", amount_s->amount_of_elder_deaths), 100, 320, 20, RED);
+        DrawText(TextFormat("Adult deaths - %d", amount_s->amount_of_adult_deaths), 100, 345, 20, RED);
+        DrawText(TextFormat("Young deaths - %d", amount_s->amount_of_young_deaths), 100, 370, 20, RED);
+
 
         if (GuiButton((Rectangle){1100, 630, 250, 40}, "Exit")) {
             EndDrawing();
