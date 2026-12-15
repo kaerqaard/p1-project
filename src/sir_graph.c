@@ -180,12 +180,12 @@ void raylib_graph_sir (int period, int amount_of_nodes, iteration_status_s SIR_p
               graph_x + (i * x_scale),
               graph_y - (SIR_period[i].dead_nodes * y_scale),
               3,
-              DARKGRAY);
+              BLACK);
 
             float y7 = graph_y - (SIR_period[i].dead_nodes * y_scale);
             float y8 = graph_y - (SIR_period[i + 1].dead_nodes * y_scale);
 
-            DrawLine(x1, y7, x2, y8, DARKGRAY);
+            DrawLine(x1, y7, x2, y8, BLACK);
 
         }
 
@@ -269,15 +269,16 @@ void raylib_graph_sir (int period, int amount_of_nodes, iteration_status_s SIR_p
         DrawLine(1050, 600, 1050, 50, BLACK);
 
         // Displays the SIRD labels with their corresponding colors
-        DrawText(TextFormat("Peak infections - %d", SIR_period[period - 1].peak_infection), 800, 320, 20, DARKPURPLE);
-        DrawText(TextFormat("Susceptible - %d", SIR_period[period - 1].susceptible_nodes), 800, 345, 20, BLUE);
-        DrawText(TextFormat("Infected - %d", SIR_period[period - 1].infected_nodes), 800, 370, 20, RED);
-        DrawText(TextFormat("Recovered - %d", SIR_period[period - 1].recovered_nodes), 800, 395, 20, DARKGREEN);
-        DrawText(TextFormat("Dead - %d", SIR_period[period - 1].dead_nodes), 800, 420, 20, DARKGRAY);
+        DrawText(TextFormat("Peak infections: %d", SIR_period[period - 1].peak_infection), 800, 220, 20, DARKPURPLE);
+        DrawText(TextFormat("Total infected: %d", amount_of_nodes - SIR_period[period - 1].susceptible_nodes), 800, 245, 20, DARKGRAY);
+        DrawText(TextFormat("Susceptible: %d", SIR_period[period - 1].susceptible_nodes), 800, 370, 20, BLUE);
+        DrawText(TextFormat("Infected: %d", SIR_period[period - 1].infected_nodes), 800, 395, 20, RED);
+        DrawText(TextFormat("Recovered: %d", SIR_period[period - 1].recovered_nodes), 800, 420, 20, DARKGREEN);
+        DrawText(TextFormat("Dead: %d", SIR_period[period - 1].dead_nodes), 800, 445, 20, BLACK);
 
-        DrawText(TextFormat("Elder deaths - %d", amount_s->amount_of_elder_deaths), 100, 320, 20, RED);
-        DrawText(TextFormat("Adult deaths - %d", amount_s->amount_of_adult_deaths), 100, 345, 20, RED);
-        DrawText(TextFormat("Young deaths - %d", amount_s->amount_of_young_deaths), 100, 370, 20, RED);
+        DrawText(TextFormat("Elder deaths - %d", amount_s->amount_of_elder_deaths), 100, 320, 20, BLACK);
+        DrawText(TextFormat("Adult deaths - %d", amount_s->amount_of_adult_deaths), 100, 345, 20, BLACK);
+        DrawText(TextFormat("Young deaths - %d", amount_s->amount_of_young_deaths), 100, 370, 20, BLACK);
 
 
         if (GuiButton((Rectangle){1100, 630, 250, 40}, "Exit")) {
