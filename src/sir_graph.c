@@ -191,8 +191,6 @@ void raylib_graph_sir (int period, int amount_of_nodes, iteration_status_s SIR_p
 
         if (GuiButton((Rectangle){1100, 575, 250, 40}, "Run simulation")) {
 
-            srand(seed);
-
             period = run_simulation(
                 input_periods,
                 population,
