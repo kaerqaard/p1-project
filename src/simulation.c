@@ -149,6 +149,8 @@ int run_simulation(int periods,
 
     population_amount_s *amount_s) {
 
+    srand(seed);
+
     int current_period = 0;
 
     *amount_s = (population_amount_s){0};
