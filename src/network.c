@@ -39,7 +39,8 @@ void create_network(int amount_of_nodes, int infected_nodes, node_s nodes[amount
     double chance;
 
     for (int i = 0; i < amount_of_nodes; i++) {
-        chance = (double)rand() / (RAND_MAX + 1.0) * 100;
+        chance = rand() % 100;
+        // chance = (double)rand() / (RAND_MAX + 1.0) * 100;
 
         if (chance < 21.10) { // The young group's distribution
             nodes[i].age_group = young;
