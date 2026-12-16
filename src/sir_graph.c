@@ -58,6 +58,7 @@ void raylib_graph_sir (int period, int amount_of_nodes, iteration_status_s SIR_p
     bool infected_edit = false;
 
     while (!WindowShouldClose()) {
+        BeginDrawing();
         ClearBackground(RAYWHITE);
         // Draws the X and Y axes
         DrawLine(50, 600, 1000, 600, BLACK);
