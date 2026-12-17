@@ -128,8 +128,6 @@ void count_SIR(int amount_of_nodes, node_s nodes[amount_of_nodes], iteration_sta
     else {
         iteration_periods[current_period].peak_infection = iteration_periods[current_period - 1].peak_infection;
     }
-
-    printf("Peak infections: %d\n", iteration_periods[current_period].peak_infection);
 }
 
 int run_simulation(int periods,
