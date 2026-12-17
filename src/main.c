@@ -6,7 +6,7 @@
 #include "parameters.h"
 #include "simulation.h"
 
-enum { EXPERIMENTS = 9, SIMULATIONS = 100, NODES = 1000,
+enum { EXPERIMENTS = 64, SIMULATIONS = 100, NODES = 1000,
        PERIODS = 365, START_INFECTED = 5};
 
 // Read the groups once per experiment. Reject duplicate choices.
@@ -87,13 +87,14 @@ int main(void) {
             sum_peak += result.peak_infection;
             sum_infected += total_infected;
             sum_deaths += result.dead_nodes;
-
+/*
             printf("Simulation %d/%d | Seed %u | Period %d | "
                    "S %d I %d R %d D %d | Peak %d | Total infected %d\n",
                    j + 1, SIMULATIONS, seed, period,
                    result.susceptible_nodes, result.infected_nodes,
                    result.recovered_nodes, result.dead_nodes,
                    result.peak_infection, total_infected);
+                   */
         }
 
         printf("\nExperiment %d - averages over %d simulations\n", i + 1, SIMULATIONS);
