@@ -21,6 +21,8 @@ int main(void) {
         int start_infected_nodes = 5;
         double rzero = 3.9;
 
+        double avg_peak_infected;
+
         int amount_of_simulations_to_run = 5;
 
         // Generate a starting seed.
@@ -74,6 +76,8 @@ int main(void) {
                 count_SIR(amount_of_nodes, nodes, iteration_periods, current_period);
             }
 
+            iteration_periods[current_period - 1].peak_infection += avg_peak_infected;
+
             printf("Simulation: %d / %d\n", j + 1, amount_of_simulations_to_run);
             printf("Seed: %u\n", seed);
             printf("Final period: %d\n", current_period - 1);
@@ -82,5 +86,8 @@ int main(void) {
             print_period(&iteration_periods[current_period - 1]);
         }
     }
+    printf("FINAL AVERAGE:\n");
+    printf("Average peak infected%d\n", avg_peak_infected);
+
     return 0;
 }
