@@ -15,10 +15,17 @@ population_amount_s amount_s;
 
 int main(void) {
 
-    double avg_peak_infected = 0.0;
-    int amount_of_simulations_to_run = 5;
+    double avg_peak_infected;
+    double avg_total_infected;
+    double avg_mortality;
+
+    int amount_of_simulations_to_run = 100;
 
     for (int i = 0; i < 9; i++) {
+        avg_peak_infected = 0.0;
+        avg_total_infected = 0.0;
+        avg_mortality = 0.0;
+
         int amount_of_nodes = 1000;
         int periods = 365;
         int start_infected_nodes = 5;
@@ -27,8 +34,6 @@ int main(void) {
 
         // Generate a starting seed.
         unsigned int base_seed = (unsigned int)time(NULL);
-
-        user_input_start_variables(&periods, &amount_of_nodes, &start_infected_nodes, &rzero);
 
         node_s nodes[amount_of_nodes];
 
@@ -77,17 +82,21 @@ int main(void) {
             }
 
             avg_peak_infected += iteration_periods[current_period - 1].peak_infection;
+            avg_total_infected += amount_of_nodes - iteration_periods[current_period - 1].susceptible_nodes;
+            avg_mortality += iteration_periods[current_period - 1].dead_nodes;
 
-            printf("Simulation: %d / %d\n", j + 1, amount_of_simulations_to_run);
-            printf("Seed: %u\n", seed);
-            printf("Final period: %d\n", current_period - 1);
-            printf("Peak infected: %d\n", iteration_periods[current_period - 1].peak_infection);
+            // printf("Simulation: %d / %d\n", j + 1, amount_of_simulations_to_run);
+            // printf("Seed: %u\n", seed);
+            // printf("Final period: %d\n", current_period - 1);
+            // printf("Peak infected: %d\n", iteration_periods[current_period - 1].peak_infection);
 
-            print_period(&iteration_periods[current_period - 1]);
+            // print_period(&iteration_periods[current_period - 1]);
         }
+        printf("FINAL AVERAGE:\n");
+        printf("Average peak infected: %lf\n", avg_peak_infected / (amount_of_simulations_to_run));
+        printf("Average total infected: %lf\n", avg_total_infected / (amount_of_simulations_to_run));
+        printf("Average mortality: %lf\n", avg_mortality / (amount_of_simulations_to_run));
     }
-    printf("FINAL AVERAGE:\n");
-    printf("Average peak infected%lf\n", avg_peak_infected / (amount_of_simulations_to_run * 9));
 
     return 0;
 }

@@ -56,9 +56,9 @@ void create_network(int amount_of_nodes, int infected_nodes, node_s nodes[amount
         }
     }
 
-    printf("Amount of young people in the network: %d\n", population.amount_of_young_people);
-    printf("Amount of adult people in the network: %d\n", population.amount_of_adult_people);
-    printf("Amount of elderly people in the network: %d\n\n", population.amount_of_elderly_people);
+    //printf("Amount of young people in the network: %d\n", population.amount_of_young_people);
+    //printf("Amount of adult people in the network: %d\n", population.amount_of_adult_people);
+    //printf("Amount of elderly people in the network: %d\n\n", population.amount_of_elderly_people);
 
     add_connections(amount_of_nodes, nodes, connections, population);
 }
@@ -133,9 +133,9 @@ void add_connections(int amount_of_nodes, node_s nodes[amount_of_nodes], int con
     }
 
     // print the average per person instead of the raw total
-    printf("Elder average connections: %.2f\n", (double)amount_of_elder_connections /* population.amount_of_elderly_people*/);
-    printf("Young average connections: %.2f\n", (double)amount_of_young_connections /* population.amount_of_young_people*/);
-    printf("Adult average connections: %.2f\n\n", (double)amount_of_adult_connections /* population.amount_of_adult_people*/);
+    //printf("Elder average connections: %.2f\n", (double)amount_of_elder_connections /* population.amount_of_elderly_people*/);
+    //printf("Young average connections: %.2f\n", (double)amount_of_young_connections /* population.amount_of_young_people*/);
+    //printf("Adult average connections: %.2f\n\n", (double)amount_of_adult_connections /* population.amount_of_adult_people*/);
 
     update_infected_connections(amount_of_nodes, nodes, connections);
 }

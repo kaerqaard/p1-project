@@ -77,9 +77,9 @@ void social_isolation (int amount_of_nodes, int connections[amount_of_nodes][amo
             exit(EXIT_FAILURE);
     }
 
-    printf("Amount of young connections removed after isolation: %d\n", amount_of_young_connections);
-    printf("Amount of adult connections removed after isolation: %d\n", amount_of_adult_connections);
-    printf("Amount of elder connections removed after isolation: %d\n\n", amount_of_elder_connections);
+    //printf("Amount of young connections removed after isolation: %d\n", amount_of_young_connections);
+    //printf("Amount of adult connections removed after isolation: %d\n", amount_of_adult_connections);
+    //printf("Amount of elder connections removed after isolation: %d\n\n", amount_of_elder_connections);
 
 }
 
