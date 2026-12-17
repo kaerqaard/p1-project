@@ -77,6 +77,7 @@ int main(void) {
             printf("Simulation: %d / %d\n", j + 1, amount_of_simulations_to_run);
             printf("Seed: %u\n", seed);
             printf("Final period: %d\n", current_period - 1);
+            printf("Peak infected: %d\n", iteration_periods[current_period - 1].peak_infection);
 
             print_period(&iteration_periods[current_period - 1]);
         }
