@@ -1,102 +1,105 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
-#include <stdbool.h>
-#include <string.h>
 
-#include "parameters.h"
-#include "interface.h"
-#include "sir_test.h"
 #include "network.h"
+#include "parameters.h"
 #include "simulation.h"
-#include "sir_graph.h"
 
-population_amount_s amount_s;
+enum { EXPERIMENTS = 9, SIMULATIONS = 100, NODES = 1000,
+       PERIODS = 365, START_INFECTED = 5};
 
-int main(void) {
-
-    double avg_peak_infected;
-    double avg_total_infected;
-    double avg_mortality;
-
-    int amount_of_simulations_to_run = 100;
-
-    for (int i = 0; i < 9; i++) {
-        avg_peak_infected = 0.0;
-        avg_total_infected = 0.0;
-        avg_mortality = 0.0;
-
-        int amount_of_nodes = 1000;
-        int periods = 365;
-        int start_infected_nodes = 5;
-        double rzero = 3.9;
-
-
-        // Generate a starting seed.
-        unsigned int base_seed = (unsigned int)time(NULL);
-
-        node_s nodes[amount_of_nodes];
-
-        int connections[amount_of_nodes][amount_of_nodes];
-
-        user_parameter_input(amount_of_nodes, connections, nodes);
-
-        iteration_status_s iteration_periods[periods + 1];
-
-        // Run the simulation multiple times.
-        for (int j = 0; j < amount_of_simulations_to_run; j++) {
-
-            // Generate a unique seed for each simulation.
-            unsigned int seed = base_seed + j;
-            srand(seed);
-
-            // Reset the population statistics.
-            amount_s = (population_amount_s){0};
-
-            // Reset the statistics for all periods.
-            memset(iteration_periods, 0, sizeof(iteration_periods));
-
-            // Create a new network.
-            create_network(amount_of_nodes, start_infected_nodes,
-                           nodes, connections);
-
-            // Count the initial population status.
-            count_SIR(amount_of_nodes, nodes, iteration_periods, 0);
-
-            // Calculate initial infected connections.
-            update_infected_connections(amount_of_nodes, nodes, connections);
-
-            int current_period;
-
-            for (current_period = 1; current_period <= periods; current_period++) {
-
-                if (iteration_periods[current_period - 1].infected_nodes == 0) {
-                    break;
-                }
-
-                calculate_rates(amount_of_nodes, nodes, rzero, &amount_s);
-
-                update_infected_connections(amount_of_nodes, nodes, connections);
-
-                count_SIR(amount_of_nodes, nodes, iteration_periods, current_period);
-            }
-
-            avg_peak_infected += iteration_periods[current_period - 1].peak_infection;
-            avg_total_infected += amount_of_nodes - iteration_periods[current_period - 1].susceptible_nodes;
-            avg_mortality += iteration_periods[current_period - 1].dead_nodes;
-
-            // printf("Simulation: %d / %d\n", j + 1, amount_of_simulations_to_run);
-            // printf("Seed: %u\n", seed);
-            // printf("Final period: %d\n", current_period - 1);
-            // printf("Peak infected: %d\n", iteration_periods[current_period - 1].peak_infection);
-
-            // print_period(&iteration_periods[current_period - 1]);
+// Read the groups once per experiment. Reject duplicate choices.
+static int read_groups(const char *action, char groups[amount_of_groups]) {
+    int count;
+    for (;;) {
+        printf("Number of groups to %s (0-3): ", action);
+        fflush(stdout);
+        char input;
+        if (scanf(" %c", &input) != 1) return -1;
+        if (input >= '0' && input <= '3') {
+            count = input - '0';
+            break;
         }
-        printf("FINAL AVERAGE:\n");
-        printf("Average peak infected: %lf\n", avg_peak_infected / (amount_of_simulations_to_run));
-        printf("Average total infected: %lf\n", avg_total_infected / (amount_of_simulations_to_run));
-        printf("Average mortality: %lf\n", avg_mortality / (amount_of_simulations_to_run));
     }
 
+    for (int i = 0; i < count; ) {
+        printf("Group to %s (y = young, a = adult, e = elder): ", action);
+        fflush(stdout);
+        char group;
+        if (scanf(" %c", &group) != 1) return -1;
+        if (group != 'y' && group != 'a' && group != 'e') continue;
+
+        int j = 0;
+        while (j < i && groups[j] != group) j++;
+        if (j == i) groups[i++] = group;
+        else puts("Group already selected.");
+    }
+    return count;
+}
+
+int main(void) {
+    const double rzero = 3.9;
+    const unsigned int base_seed = (unsigned int)time(NULL);
+    // Keep the large matrix off the stack. create_network resets it each run.
+    static int connections[NODES][NODES];
+    node_s nodes[NODES];
+
+    for (int i = 0; i < EXPERIMENTS; i++) {
+        printf("\nExperiment %d / %d\n", i + 1, EXPERIMENTS);
+        char isolated[amount_of_groups], vaccinated[amount_of_groups];
+        int isolation_count = read_groups("isolate", isolated);
+        if (isolation_count < 0) break;
+        int vaccination_count = read_groups("vaccinate", vaccinated);
+        if (vaccination_count < 0) break;
+
+        double sum_peak = 0.0, sum_infected = 0.0, sum_deaths = 0.0;
+
+        for (int j = 0; j < SIMULATIONS; j++) {
+            unsigned int seed = base_seed + i * SIMULATIONS + j;
+            srand(seed);
+            population_amount_s amount_s = {0};
+            iteration_status_s iteration_periods[PERIODS + 1] = {0};
+
+            create_network(NODES, START_INFECTED, nodes, connections);
+
+            // Apply the saved choices to every newly generated network.
+            for (int k = 0; k < vaccination_count; k++) {
+                vaccination(NODES, nodes, vaccinated[k]);
+            }
+            for (int k = 0; k < isolation_count; k++) {
+                social_isolation(NODES, connections, nodes, isolated[k]);
+            }
+
+            int period = 0;
+            count_SIR(NODES, nodes, iteration_periods, period);
+            update_infected_connections(NODES, nodes, connections);
+
+            while (period < PERIODS && iteration_periods[period].infected_nodes > 0) {
+                calculate_rates(NODES, nodes, rzero, &amount_s);
+                update_infected_connections(NODES, nodes, connections);
+                period++;
+                count_SIR(NODES, nodes, iteration_periods, period);
+            }
+
+            const iteration_status_s result = iteration_periods[period];
+            int total_infected = NODES - result.susceptible_nodes;
+            sum_peak += result.peak_infection;
+            sum_infected += total_infected;
+            sum_deaths += result.dead_nodes;
+
+            printf("Simulation %d/%d | Seed %u | Period %d | "
+                   "S %d I %d R %d D %d | Peak %d | Total infected %d\n",
+                   j + 1, SIMULATIONS, seed, period,
+                   result.susceptible_nodes, result.infected_nodes,
+                   result.recovered_nodes, result.dead_nodes,
+                   result.peak_infection, total_infected);
+        }
+
+        printf("\nExperiment %d - averages over %d simulations\n", i + 1, SIMULATIONS);
+        printf("Average peak infected: %.2f\n", sum_peak / SIMULATIONS);
+        printf("Average total infected: %.2f\n", sum_infected / SIMULATIONS);
+        printf("Average deaths: %.2f\n", sum_deaths / SIMULATIONS);
+    }
     return 0;
 }
