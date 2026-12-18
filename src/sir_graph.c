@@ -6,7 +6,7 @@
 #include <stdbool.h>
 #include <stdlib.h>
 #define RAYGUI_IMPLEMENTATION
-#include "raygui.h"
+#include "../include/raygui.h"
 #include "sir_graph.h"
 #include "simulation.h"
 #include "network.h"

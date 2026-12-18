@@ -1,32 +1,28 @@
-#include "sir_test.h"
-#include "stdio.h"
+TEST_CASE(adult_vaccinated,{
+    /* Arrange */
+int amount_of_nodes = 4;
+char user_vaccination_decision = 'e';
 
-int SIR(void) {
-    int N, day;
-    double S, I, R = 0;
-    printf("Skriv N mange personer og I mange infected int\n");
-    scanf("%d %lf", &N, &I);
+node_s nodes[4] = {
+  {.age_group = adult, .vaccinated = not_vaccinated},
+  {.age_group = adult, .vaccinated = not_vaccinated},
+  {.age_group = adult, .vaccinated = not_vaccinated},
+  {.age_group = adult, .vaccinated = not_vaccinated}};
 
-    double beta = 0.3, gamma = 0.1;
-    double temp_s, temp_i, temp_r, check;
-    S = N - I;
+/* Act */
+vaccination (amount_of_nodes, nodes, user_vaccination_decision);
 
-    while (I >= 0.9) {
-        temp_s = -beta * (S * I) / N; //Calculate new S
+/* Assert */
+CHECK_EQ_INT(adult, nodes[0].age_group);
+CHECK_EQ_INT(is_vaccinated, nodes[0].vaccinated);
 
-        temp_i = beta * (S * I) / N - gamma * I; //Calculate new I
+CHECK_EQ_INT(adult, nodes[1].age_group);
+CHECK_EQ_INT(is_vaccinated, nodes[1].vaccinated);
 
-        temp_r = gamma * I; //Calculate new R
+CHECK_EQ_INT(adult, nodes[2].age_group);
+CHECK_EQ_INT(is_vaccinated, nodes[2].vaccinated);
 
-        S += temp_s;
-        I += temp_i;
-        R += temp_r;
+CHECK_EQ_INT(adult, nodes[3].age_group);
+CHECK_EQ_INT(is_vaccinated, nodes[3].vaccinated);
+})
 
-        check = 0;
-        check = S + I + R; //Check if N is still the same
-
-        //print progress
-        printf("New values are: S = %lf I = %lf R = %lf Check that N is still the same %lf\n", S, I, R, check);
-    }
-    return 0;
-}

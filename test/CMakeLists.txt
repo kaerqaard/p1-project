@@ -1,6 +1,9 @@
 add_executable(p1_project_tests
         test.c
         ../src/simulation.c
+        ../src/network.c
+        ../src/parameters.c
+        ../src/interface.c
 )
 
 target_include_directories(p1_project_tests PRIVATE
