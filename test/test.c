@@ -2,6 +2,7 @@
 #include "network.h"
 #include "simulation.h"
 #include "parameters.h"
+
 #define AMOUNT_OF_NODES 4
 
 TEST_CASE(count_sir_status, {
